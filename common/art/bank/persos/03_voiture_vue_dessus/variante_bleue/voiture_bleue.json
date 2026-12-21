@@ -1,0 +1,72 @@
+{
+ "nom": "voiture_bleue",
+ "cadre": [
+  24,
+  24
+ ],
+ "dessin": [
+  24,
+  24
+ ],
+ "tuiles_uniques": 116,
+ "sprites_max_par_image": 18,
+ "calques": [
+  {
+   "nom": "caisse",
+   "palette": [
+    "0x111",
+    "0x139",
+    "0x36E"
+   ]
+  },
+  {
+   "nom": "vitres_blancs",
+   "palette": [
+    "0x223",
+    "0x6AD",
+    "0xFE6"
+   ]
+  }
+ ],
+ "animations": {
+  "cap_0": {
+   "images": 2,
+   "durees_ms": [
+    70,
+    70
+   ]
+  },
+  "cap_22_5": {
+   "images": 2,
+   "durees_ms": [
+    70,
+    70
+   ]
+  },
+  "cap_45": {
+   "images": 2,
+   "durees_ms": [
+    70,
+    70
+   ]
+  },
+  "cap_67_5": {
+   "images": 2,
+   "durees_ms": [
+    70,
+    70
+   ]
+  },
+  "cap_90": {
+   "images": 2,
+   "durees_ms": [
+    70,
+    70
+   ]
+  }
+ },
+ "notes": [
+  "5 angles dessinés, 16 directions par miroirs H/V",
+  "pneus animés 2 images"
+ ]
+}

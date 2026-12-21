@@ -1,0 +1,52 @@
+{
+ "nom": "drone",
+ "cadre": [
+  16,
+  16
+ ],
+ "dessin": [
+  15,
+  16
+ ],
+ "tuiles_uniques": 34,
+ "sprites_max_par_image": 8,
+ "calques": [
+  {
+   "nom": "coque_sarcelle",
+   "palette": [
+    "0x123",
+    "0x167",
+    "0x3BA"
+   ]
+  },
+  {
+   "nom": "blanc_oeil",
+   "palette": [
+    "0x89A",
+    "0xEFF",
+    "0xE33"
+   ]
+  }
+ ],
+ "animations": {
+  "vol": {
+   "images": 4,
+   "durees_ms": [
+    70,
+    70,
+    70,
+    70
+   ]
+  },
+  "alerte": {
+   "images": 2,
+   "durees_ms": [
+    120,
+    120
+   ]
+  }
+ },
+ "notes": [
+  "regarde à gauche, droite = miroir H"
+ ]
+}

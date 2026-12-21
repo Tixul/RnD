@@ -1,0 +1,118 @@
+{
+ "nom": "aventurier",
+ "cadre": [
+  24,
+  32
+ ],
+ "dessin": [
+  23,
+  24
+ ],
+ "tuiles_uniques": 223,
+ "sprites_max_par_image": 25,
+ "calques": [
+  {
+   "nom": "contour_capuche",
+   "palette": [
+    "0x112",
+    "0x34A",
+    "0x57C"
+   ]
+  },
+  {
+   "nom": "tunique_peau",
+   "palette": [
+    "0x742",
+    "0xC93",
+    "0xFDB"
+   ]
+  },
+  {
+   "nom": "echarpe_acier",
+   "palette": [
+    "0x822",
+    "0xD33",
+    "0xEEF"
+   ]
+  }
+ ],
+ "animations": {
+  "attente_bas": {
+   "images": 2,
+   "durees_ms": [
+    400,
+    400
+   ]
+  },
+  "attente_haut": {
+   "images": 2,
+   "durees_ms": [
+    400,
+    400
+   ]
+  },
+  "attente_droite": {
+   "images": 2,
+   "durees_ms": [
+    400,
+    400
+   ]
+  },
+  "marche_bas": {
+   "images": 4,
+   "durees_ms": [
+    130,
+    130,
+    130,
+    130
+   ]
+  },
+  "marche_haut": {
+   "images": 4,
+   "durees_ms": [
+    130,
+    130,
+    130,
+    130
+   ]
+  },
+  "marche_droite": {
+   "images": 4,
+   "durees_ms": [
+    130,
+    130,
+    130,
+    130
+   ]
+  },
+  "attaque_bas": {
+   "images": 3,
+   "durees_ms": [
+    80,
+    60,
+    140
+   ]
+  },
+  "attaque_haut": {
+   "images": 3,
+   "durees_ms": [
+    80,
+    60,
+    140
+   ]
+  },
+  "attaque_droite": {
+   "images": 3,
+   "durees_ms": [
+    80,
+    60,
+    140
+   ]
+  }
+ },
+ "notes": [
+  "3 calques",
+  "gauche = miroir H de droite",
+  "pixels orphelins : 0"
+ ]
+}

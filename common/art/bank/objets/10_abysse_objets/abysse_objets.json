@@ -1,0 +1,399 @@
+{
+ "nom": "abysse_objets",
+ "fond": "0x000",
+ "couleurs": {
+  "W": "0xFFF",
+  "O1": "0xFD5",
+  "O2": "0xC82",
+  "R1": "0xF55",
+  "R2": "0xB23",
+  "V": "0xDFF",
+  "B1": "0x9A7",
+  "B2": "0x675",
+  "k": "0x012",
+  "G1": "0x9FE",
+  "G2": "0x4CC",
+  "G3": "0x288",
+  "C1": "0xF9B",
+  "C2": "0xC57",
+  "P1": "0xEEF",
+  "P2": "0xABC"
+ },
+ "palettes": {
+  "plan1": [
+   {
+    "nom": "or_w",
+    "couleurs": [
+     "0xFFF",
+     "0xFD5",
+     "0x012"
+    ]
+   },
+   {
+    "nom": "or",
+    "couleurs": [
+     "0xFD5",
+     "0xC82",
+     "0x012"
+    ]
+   },
+   {
+    "nom": "gemme_w",
+    "couleurs": [
+     "0xFFF",
+     "0x9FE",
+     "0x012"
+    ]
+   },
+   {
+    "nom": "gemme",
+    "couleurs": [
+     "0x9FE",
+     "0x4CC",
+     "0x012"
+    ]
+   },
+   {
+    "nom": "gemme_s",
+    "couleurs": [
+     "0x4CC",
+     "0x288",
+     "0x012"
+    ]
+   },
+   {
+    "nom": "rouge_w",
+    "couleurs": [
+     "0xFFF",
+     "0xF55",
+     "0x012"
+    ]
+   },
+   {
+    "nom": "rouge",
+    "couleurs": [
+     "0xF55",
+     "0xB23",
+     "0x012"
+    ]
+   },
+   {
+    "nom": "fiole",
+    "couleurs": [
+     "0xDFF",
+     "0xF55",
+     "0x012"
+    ]
+   },
+   {
+    "nom": "bois",
+    "couleurs": [
+     "0x9A7",
+     "0x675",
+     "0x012"
+    ]
+   },
+   {
+    "nom": "bois_or2",
+    "couleurs": [
+     "0xC82",
+     "0x675",
+     "0x012"
+    ]
+   },
+   {
+    "nom": "or_bois1",
+    "couleurs": [
+     "0xFD5",
+     "0x9A7",
+     "0x012"
+    ]
+   },
+   {
+    "nom": "cle",
+    "couleurs": [
+     "0xF9B",
+     "0xC57",
+     "0x012"
+    ]
+   },
+   {
+    "nom": "perle_w",
+    "couleurs": [
+     "0xFFF",
+     "0xEEF",
+     "0x012"
+    ]
+   },
+   {
+    "nom": "perle",
+    "couleurs": [
+     "0xEEF",
+     "0xABC",
+     "0x012"
+    ]
+   },
+   {
+    "nom": "bulle_w",
+    "couleurs": [
+     "0xFFF",
+     "0xDFF",
+     "0x012"
+    ]
+   },
+   {
+    "nom": "bulle",
+    "couleurs": [
+     "0xDFF",
+     "0x4CC",
+     "0x012"
+    ]
+   }
+  ],
+  "plan2": [
+   {
+    "nom": "vide",
+    "couleurs": [
+     "0x012",
+     "0x012",
+     "0x012"
+    ]
+   }
+  ]
+ },
+ "metatuiles": [
+  {
+   "nom": "doublon_0",
+   "plan": 1,
+   "fonction": "objet",
+   "x": 0,
+   "y": 0,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "nom": "doublon_1",
+   "plan": 1,
+   "fonction": "objet",
+   "x": 16,
+   "y": 0,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "nom": "doublon_2",
+   "plan": 1,
+   "fonction": "objet",
+   "x": 32,
+   "y": 0,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "nom": "gemme_0",
+   "plan": 1,
+   "fonction": "objet",
+   "x": 48,
+   "y": 0,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ]
+   ]
+  },
+  {
+   "nom": "gemme_1",
+   "plan": 1,
+   "fonction": "objet",
+   "x": 64,
+   "y": 0,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     4
+    ]
+   ]
+  },
+  {
+   "nom": "coeur",
+   "plan": 1,
+   "fonction": "objet",
+   "x": 80,
+   "y": 0,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     6
+    ]
+   ]
+  },
+  {
+   "nom": "fiole",
+   "plan": 1,
+   "fonction": "objet",
+   "x": 96,
+   "y": 0,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     6
+    ]
+   ]
+  },
+  {
+   "nom": "cle",
+   "plan": 1,
+   "fonction": "objet",
+   "x": 112,
+   "y": 0,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     11,
+     11
+    ],
+    [
+     11,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "coffre",
+   "plan": 1,
+   "fonction": "objet",
+   "x": 0,
+   "y": 16,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     10,
+     10
+    ],
+    [
+     9,
+     9
+    ]
+   ]
+  },
+  {
+   "nom": "coffre_ouvert",
+   "plan": 1,
+   "fonction": "objet",
+   "x": 16,
+   "y": 16,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     10,
+     10
+    ],
+    [
+     9,
+     9
+    ]
+   ]
+  },
+  {
+   "nom": "perle",
+   "plan": 1,
+   "fonction": "objet",
+   "x": 32,
+   "y": 16,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     12,
+     13
+    ],
+    [
+     13,
+     13
+    ]
+   ]
+  },
+  {
+   "nom": "bulle_air",
+   "plan": 1,
+   "fonction": "objet",
+   "x": 48,
+   "y": 16,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     14,
+     15
+    ],
+    [
+     15,
+     3
+    ]
+   ]
+  }
+ ],
+ "tuiles_uniques": {
+  "1": 40,
+  "2": 0
+ },
+ "erreurs": []
+}

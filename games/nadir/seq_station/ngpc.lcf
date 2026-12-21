@@ -1,0 +1,29 @@
+/* STATION : variables 4000.., code chaud f_ramc lie a 4C00..55FF (recopie au demarrage), OAM fantome 5600..573F,
+   win.asm et lum.asm 6000..6033, pile sous 6B80. */
+memory
+{
+    io(RW)  : org=0x000000, len=0x000100
+    ram(RW) : org=0x004000, len=0x002B80
+    rom(RX) : org=@ENTREE@, len=@LONGUEUR@
+}
+
+sections
+{
+    far_area    org=0x004000                             : {*(f_area)}
+    far_code    org=@ENTREE@                             : {*(f_code)}
+    far_ramc    org=org(far_code)+sizeof(far_code)
+                addr=0x004C00                            : {*(f_ramc)}
+    far_const   org=org(far_ramc)+sizeof(far_ramc)       : {*(f_const)}
+    far_data    org=org(far_const)+sizeof(far_const)
+                addr=org(far_area)+sizeof(far_area)      : {*(f_data)}
+
+    __DataROM_START = org(far_data);
+    __DataROM_END   = org(far_data)+sizeof(far_data);
+    __DataRAM_START = addr(far_data);
+    __Bss_START     = org(far_area);
+    __Bss_END       = org(far_area)+sizeof(far_area);
+    __DataRAM       = addr(far_data);
+    __RamcROM_START = org(far_ramc);
+    __RamcROM_END   = org(far_ramc)+sizeof(far_ramc);
+    __RamcRAM_START = addr(far_ramc);
+}

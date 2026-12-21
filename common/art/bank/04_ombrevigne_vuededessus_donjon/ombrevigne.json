@@ -1,0 +1,1029 @@
+{
+ "nom": "ombrevigne",
+ "fond": "0x212",
+ "couleurs": {
+  "k": "0x101",
+  "C1": "0x99A",
+  "C2": "0x667",
+  "C3": "0x445",
+  "B1": "0x657",
+  "B2": "0x435",
+  "B3": "0x324",
+  "L1": "0xFF9",
+  "L2": "0xFB3",
+  "L3": "0xE52",
+  "Q1": "0xA76",
+  "Q2": "0x654",
+  "Q3": "0x433",
+  "G1": "0xCF6",
+  "G2": "0x7D3",
+  "G3": "0x372",
+  "W1": "0xB74",
+  "W2": "0x743",
+  "O1": "0xFE6",
+  "O2": "0xCA3",
+  "Z1": "0xEED",
+  "Z2": "0xAA9",
+  "F1": "0x878",
+  "F2": "0x656",
+  "F3": "0x434"
+ },
+ "palettes": {
+  "plan1": [
+   {
+    "nom": "crete",
+    "couleurs": [
+     "0x99A",
+     "0x667",
+     "0x101"
+    ]
+   },
+   {
+    "nom": "crete_sombre",
+    "couleurs": [
+     "0x667",
+     "0x445",
+     "0x101"
+    ]
+   },
+   {
+    "nom": "brique",
+    "couleurs": [
+     "0x657",
+     "0x435",
+     "0x101"
+    ]
+   },
+   {
+    "nom": "brique_sombre",
+    "couleurs": [
+     "0x435",
+     "0x324",
+     "0x101"
+    ]
+   },
+   {
+    "nom": "flamme",
+    "couleurs": [
+     "0xFF9",
+     "0xFB3",
+     "0xE52"
+    ]
+   },
+   {
+    "nom": "lueur",
+    "couleurs": [
+     "0xA76",
+     "0x654",
+     "0x101"
+    ]
+   },
+   {
+    "nom": "niche",
+    "couleurs": [
+     "0xFF9",
+     "0xE52",
+     "0x101"
+    ]
+   },
+   {
+    "nom": "gluant",
+    "couleurs": [
+     "0xCF6",
+     "0x7D3",
+     "0x372"
+    ]
+   },
+   {
+    "nom": "bois",
+    "couleurs": [
+     "0xB74",
+     "0x743",
+     "0x101"
+    ]
+   },
+   {
+    "nom": "or",
+    "couleurs": [
+     "0xFE6",
+     "0xCA3",
+     "0x101"
+    ]
+   },
+   {
+    "nom": "or_bois",
+    "couleurs": [
+     "0xFE6",
+     "0x743",
+     "0x101"
+    ]
+   },
+   {
+    "nom": "os",
+    "couleurs": [
+     "0xEED",
+     "0xAA9",
+     "0x101"
+    ]
+   },
+   {
+    "nom": "marche",
+    "couleurs": [
+     "0x657",
+     "0x324",
+     "0x101"
+    ]
+   },
+   {
+    "nom": "fer_brique",
+    "couleurs": [
+     "0x667",
+     "0x435",
+     "0x101"
+    ]
+   },
+   {
+    "nom": "lueur_bord",
+    "couleurs": [
+     "0x654",
+     "0x435",
+     "0x101"
+    ]
+   }
+  ],
+  "plan2": [
+   {
+    "nom": "dalle",
+    "couleurs": [
+     "0x878",
+     "0x656",
+     "0x434"
+    ]
+   },
+   {
+    "nom": "dalle_ombre",
+    "couleurs": [
+     "0x656",
+     "0x434",
+     "0x101"
+    ]
+   },
+   {
+    "nom": "gluant_sol",
+    "couleurs": [
+     "0xCF6",
+     "0x7D3",
+     "0x372"
+    ]
+   },
+   {
+    "nom": "gluant_dalle",
+    "couleurs": [
+     "0x7D3",
+     "0x372",
+     "0x434"
+    ]
+   },
+   {
+    "nom": "lueur_sol",
+    "couleurs": [
+     "0xA76",
+     "0x654",
+     "0x433"
+    ]
+   },
+   {
+    "nom": "lueur_dalle",
+    "couleurs": [
+     "0x654",
+     "0x656",
+     "0x434"
+    ]
+   }
+  ]
+ },
+ "metatuiles": [
+  {
+   "nom": "mur_n_haut",
+   "plan": 1,
+   "fonction": "solide",
+   "x": 0,
+   "y": 0,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "nom": "mur_n_face",
+   "plan": 1,
+   "fonction": "solide",
+   "x": 16,
+   "y": 0,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "nom": "mur_n_face2",
+   "plan": 1,
+   "fonction": "solide",
+   "x": 32,
+   "y": 0,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "nom": "mur_n_bas",
+   "plan": 1,
+   "fonction": "solide",
+   "x": 48,
+   "y": 0,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     2,
+     2
+    ],
+    [
+     3,
+     3
+    ]
+   ]
+  },
+  {
+   "nom": "mur_o",
+   "plan": 1,
+   "fonction": "solide",
+   "x": 64,
+   "y": 0,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "nom": "mur_e",
+   "plan": 1,
+   "fonction": "solide",
+   "x": 80,
+   "y": 0,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "nom": "mur_s",
+   "plan": 1,
+   "fonction": "solide",
+   "x": 96,
+   "y": 0,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "nom": "mur_plein",
+   "plan": 1,
+   "fonction": "solide",
+   "x": 112,
+   "y": 0,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "nom": "torche_00",
+   "plan": 1,
+   "fonction": "solide",
+   "x": 0,
+   "y": 16,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     2,
+     14
+    ],
+    [
+     14,
+     14
+    ]
+   ]
+  },
+  {
+   "nom": "torche_0_01",
+   "plan": 1,
+   "fonction": "solide",
+   "x": 16,
+   "y": 16,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     14,
+     14
+    ],
+    [
+     6,
+     6
+    ]
+   ]
+  },
+  {
+   "nom": "torche_02",
+   "plan": 1,
+   "fonction": "solide",
+   "x": 32,
+   "y": 16,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     14,
+     14
+    ],
+    [
+     14,
+     14
+    ]
+   ]
+  },
+  {
+   "nom": "torche_10",
+   "plan": 1,
+   "fonction": "solide",
+   "x": 48,
+   "y": 16,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     2,
+     14
+    ],
+    [
+     2,
+     14
+    ]
+   ]
+  },
+  {
+   "nom": "torche_0_11",
+   "plan": 1,
+   "fonction": "solide",
+   "x": 64,
+   "y": 16,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     14,
+     14
+    ],
+    [
+     14,
+     14
+    ]
+   ]
+  },
+  {
+   "nom": "torche_12",
+   "plan": 1,
+   "fonction": "solide",
+   "x": 80,
+   "y": 16,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     14,
+     14
+    ],
+    [
+     14,
+     2
+    ]
+   ]
+  },
+  {
+   "nom": "torche_1_01",
+   "plan": 1,
+   "fonction": "solide",
+   "x": 96,
+   "y": 16,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     14,
+     14
+    ],
+    [
+     6,
+     6
+    ]
+   ]
+  },
+  {
+   "nom": "torche_1_11",
+   "plan": 1,
+   "fonction": "solide",
+   "x": 112,
+   "y": 16,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     14,
+     14
+    ],
+    [
+     14,
+     14
+    ]
+   ]
+  },
+  {
+   "nom": "torche_2_01",
+   "plan": 1,
+   "fonction": "solide",
+   "x": 0,
+   "y": 32,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     14,
+     14
+    ],
+    [
+     6,
+     6
+    ]
+   ]
+  },
+  {
+   "nom": "torche_2_11",
+   "plan": 1,
+   "fonction": "solide",
+   "x": 16,
+   "y": 32,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     14,
+     14
+    ],
+    [
+     14,
+     14
+    ]
+   ]
+  },
+  {
+   "nom": "porte_00",
+   "plan": 1,
+   "fonction": "porte",
+   "x": 32,
+   "y": 32,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     2,
+     8
+    ],
+    [
+     2,
+     8
+    ]
+   ]
+  },
+  {
+   "nom": "porte_01",
+   "plan": 1,
+   "fonction": "porte",
+   "x": 48,
+   "y": 32,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     2
+    ]
+   ]
+  },
+  {
+   "nom": "porte_10",
+   "plan": 1,
+   "fonction": "porte",
+   "x": 64,
+   "y": 32,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     2,
+     8
+    ],
+    [
+     2,
+     8
+    ]
+   ]
+  },
+  {
+   "nom": "porte_11",
+   "plan": 1,
+   "fonction": "porte",
+   "x": 80,
+   "y": 32,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     2
+    ]
+   ]
+  },
+  {
+   "nom": "grille",
+   "plan": 1,
+   "fonction": "solide",
+   "x": 96,
+   "y": 32,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "nom": "escalier_00",
+   "plan": 1,
+   "fonction": "escalier",
+   "x": 112,
+   "y": 32,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     12,
+     3
+    ],
+    [
+     12,
+     3
+    ]
+   ]
+  },
+  {
+   "nom": "escalier_01",
+   "plan": 1,
+   "fonction": "escalier",
+   "x": 0,
+   "y": 48,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     3,
+     12
+    ],
+    [
+     3,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "escalier_10",
+   "plan": 1,
+   "fonction": "escalier",
+   "x": 16,
+   "y": 48,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     12,
+     12
+    ],
+    [
+     12,
+     2
+    ]
+   ]
+  },
+  {
+   "nom": "escalier_11",
+   "plan": 1,
+   "fonction": "escalier",
+   "x": 32,
+   "y": 48,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     12,
+     12
+    ],
+    [
+     2,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "coffre",
+   "plan": 1,
+   "fonction": "solide",
+   "x": 48,
+   "y": 48,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     8,
+     8
+    ],
+    [
+     10,
+     10
+    ]
+   ]
+  },
+  {
+   "nom": "coffre_ouvert",
+   "plan": 1,
+   "fonction": "solide",
+   "x": 64,
+   "y": 48,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     10,
+     8
+    ],
+    [
+     8,
+     8
+    ]
+   ]
+  },
+  {
+   "nom": "cranes",
+   "plan": 1,
+   "fonction": "decor",
+   "x": 80,
+   "y": 48,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     11,
+     0
+    ],
+    [
+     11,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "pilier_0",
+   "plan": 1,
+   "fonction": "dessus",
+   "x": 96,
+   "y": 48,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "nom": "pilier_1",
+   "plan": 1,
+   "fonction": "solide",
+   "x": 112,
+   "y": 48,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "nom": "bave_0",
+   "plan": 1,
+   "fonction": "danger",
+   "x": 0,
+   "y": 64,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "nom": "bave_1",
+   "plan": 1,
+   "fonction": "danger",
+   "x": 16,
+   "y": 64,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     7,
+     7
+    ],
+    [
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "nom": "eboulis",
+   "plan": 1,
+   "fonction": "solide",
+   "x": 32,
+   "y": 64,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "nom": "dalle_pression",
+   "plan": 1,
+   "fonction": "decor",
+   "x": 48,
+   "y": 64,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "nom": "dalle",
+   "plan": 2,
+   "fonction": "sol",
+   "x": 0,
+   "y": 0,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "nom": "dalle2",
+   "plan": 2,
+   "fonction": "sol",
+   "x": 16,
+   "y": 0,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "nom": "dalle_fissure",
+   "plan": 2,
+   "fonction": "sol",
+   "x": 32,
+   "y": 0,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "nom": "dalle_lueur_0",
+   "plan": 2,
+   "fonction": "sol",
+   "x": 48,
+   "y": 0,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     5,
+     5
+    ],
+    [
+     0,
+     5
+    ]
+   ]
+  },
+  {
+   "nom": "dalle_lueur_1",
+   "plan": 2,
+   "fonction": "sol",
+   "x": 64,
+   "y": 0,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     5
+    ]
+   ]
+  },
+  {
+   "nom": "dalle_lueur_2",
+   "plan": 2,
+   "fonction": "sol",
+   "x": 80,
+   "y": 0,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     5,
+     5
+    ],
+    [
+     5,
+     0
+    ]
+   ]
+  },
+  {
+   "nom": "dalle_ombre",
+   "plan": 2,
+   "fonction": "sol",
+   "x": 96,
+   "y": 0,
+   "l": 16,
+   "h": 16,
+   "palettes": [
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  }
+ ],
+ "tuiles_uniques": {
+  "1": 100,
+  "2": 26
+ },
+ "erreurs": []
+}

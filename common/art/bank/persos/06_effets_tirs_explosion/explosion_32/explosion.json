@@ -1,0 +1,46 @@
+{
+ "nom": "explosion",
+ "cadre": [
+  32,
+  32
+ ],
+ "dessin": [
+  32,
+  28
+ ],
+ "tuiles_uniques": 108,
+ "sprites_max_par_image": 24,
+ "calques": [
+  {
+   "nom": "feu",
+   "palette": [
+    "0xE40",
+    "0xFB2",
+    "0xFFE"
+   ]
+  },
+  {
+   "nom": "fumee",
+   "palette": [
+    "0x223",
+    "0x556",
+    "0x889"
+   ]
+  }
+ ],
+ "animations": {
+  "explosion": {
+   "images": 7,
+   "durees_ms": [
+    60,
+    60,
+    60,
+    80,
+    80,
+    80,
+    80
+   ]
+  }
+ },
+ "notes": []
+}

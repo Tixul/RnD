@@ -1,0 +1,44 @@
+{
+ "nom": "impact",
+ "cadre": [
+  16,
+  16
+ ],
+ "dessin": [
+  16,
+  14
+ ],
+ "tuiles_uniques": 25,
+ "sprites_max_par_image": 8,
+ "calques": [
+  {
+   "nom": "feu",
+   "palette": [
+    "0xE40",
+    "0xFB2",
+    "0xFFE"
+   ]
+  },
+  {
+   "nom": "fumee",
+   "palette": [
+    "0x223",
+    "0x556",
+    "0x889"
+   ]
+  }
+ ],
+ "animations": {
+  "impact": {
+   "images": 5,
+   "durees_ms": [
+    50,
+    50,
+    50,
+    50,
+    50
+   ]
+  }
+ },
+ "notes": []
+}

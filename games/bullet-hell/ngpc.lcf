@@ -1,0 +1,31 @@
+/*
+ * ngpc.lcf - hw_calibration, OFFICIAL Toshiba toolchain (tulink syntax).
+ *
+ * far_code goes BEFORE far_const on purpose: main() is the first function in
+ * main.c, so it must land on the ROM entry point. The usual order (const first)
+ * parks the hex-font table at the entry and the CPU executes the font as code --
+ * an instant crash. See reference_homemade_rom_gotchas.
+ */
+
+memory
+{
+    io(RW)  : org=0x000000, len=0x000100
+    ram(RW) : org=0x004000, len=0x002000 /* 4000..5FFF ; RAM kernels at 6000..67FF, stack below 6C00 */
+    rom(RX) : org=0x200040, len=0x1EFFC0
+}
+
+sections
+{
+    far_area    org=0x004000                             : {*(f_area)}
+    far_code    org=0x200040                             : {*(f_code)}
+    far_const   org=org(far_code)+sizeof(far_code)       : {*(f_const)}
+    far_data    org=org(far_const)+sizeof(far_const)
+                addr=org(far_area)+sizeof(far_area)      : {*(f_data)}
+
+    __DataROM_START = org(far_data);
+    __DataROM_END   = org(far_data)+sizeof(far_data);
+    __DataRAM_START = addr(far_data);
+    __Bss_START     = org(far_area);
+    __Bss_END       = org(far_area)+sizeof(far_area);
+    __DataRAM       = addr(far_data);
+}

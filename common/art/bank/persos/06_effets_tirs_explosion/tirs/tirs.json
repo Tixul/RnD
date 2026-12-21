@@ -1,0 +1,48 @@
+{
+ "nom": "tirs",
+ "cadre": [
+  8,
+  16
+ ],
+ "dessin": [
+  6,
+  14
+ ],
+ "tuiles_uniques": 8,
+ "sprites_max_par_image": 2,
+ "calques": [
+  {
+   "nom": "laser",
+   "palette": [
+    "0x24C",
+    "0x6DF",
+    "0xEFF"
+   ]
+  },
+  {
+   "nom": "balle",
+   "palette": [
+    "0x812",
+    "0xE44",
+    "0xFDB"
+   ]
+  }
+ ],
+ "animations": {
+  "laser": {
+   "images": 2,
+   "durees_ms": [
+    40,
+    40
+   ]
+  },
+  "balle_ennemie": {
+   "images": 2,
+   "durees_ms": [
+    80,
+    80
+   ]
+  }
+ },
+ "notes": []
+}

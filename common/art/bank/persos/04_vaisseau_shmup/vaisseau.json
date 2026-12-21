@@ -1,0 +1,69 @@
+{
+ "nom": "vaisseau",
+ "cadre": [
+  24,
+  24
+ ],
+ "dessin": [
+  24,
+  23
+ ],
+ "tuiles_uniques": 48,
+ "sprites_max_par_image": 17,
+ "calques": [
+  {
+   "nom": "coque",
+   "palette": [
+    "0x113",
+    "0x24C",
+    "0x9BF"
+   ]
+  },
+  {
+   "nom": "blancs_verriere",
+   "palette": [
+    "0xEEF",
+    "0x4DF",
+    "0xD22"
+   ]
+  },
+  {
+   "nom": "flammes",
+   "palette": [
+    "0xE40",
+    "0xFB2",
+    "0xFFE"
+   ]
+  }
+ ],
+ "animations": {
+  "droit": {
+   "images": 3,
+   "durees_ms": [
+    50,
+    50,
+    50
+   ]
+  },
+  "virage_1": {
+   "images": 3,
+   "durees_ms": [
+    50,
+    50,
+    50
+   ]
+  },
+  "virage_2": {
+   "images": 3,
+   "durees_ms": [
+    50,
+    50,
+    50
+   ]
+  }
+ },
+ "notes": [
+  "roulis 0/20/40°, gauche = miroir H",
+  "flammes 3 images sur calque à part"
+ ]
+}

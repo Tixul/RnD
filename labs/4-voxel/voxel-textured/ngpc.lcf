@@ -1,0 +1,26 @@
+/* VOXEL_LISIBLE. RAM : 4000 variables, 4400 rangees, 4F40 noyau, 5820 code C chaud, 6500 parametres du noyau. */
+memory
+{
+    io(RW)  : org=0x000000, len=0x000100
+    ram(RW) : org=0x004000, len=0x000400
+    hot(RWX) : org=0x005820, len=0x000CE0
+    rom(RX) : org=0x200040, len=0x00FFC0
+}
+sections
+{
+    far_area    org=0x004000                             : {*(f_area)}
+    far_code    org=0x200040                             : {*(f_code)}
+    far_ramc    org=org(far_code)+sizeof(far_code)
+                addr=0x5820                              : {*(f_ramc)}
+    far_const   org=org(far_ramc)+sizeof(far_ramc)       : {*(f_const)}
+    far_data    org=org(far_const)+sizeof(far_const)
+                addr=org(far_area)+sizeof(far_area)      : {*(f_data)}
+    _RamcRom = org(far_ramc);
+    _RamcSize = sizeof(far_ramc);
+    __DataROM_START = org(far_data);
+    __DataROM_END   = org(far_data)+sizeof(far_data);
+    __DataRAM_START = addr(far_data);
+    __Bss_START     = org(far_area);
+    __Bss_END       = org(far_area)+sizeof(far_area);
+    __DataRAM       = addr(far_data);
+}

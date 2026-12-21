@@ -1,0 +1,143 @@
+# NADIR — textes des briefings (font foi)
+C'est NOUR qui parle, à la première personne : c'est son portrait à l'écran. 4 lignes de 16 caractères au plus par page.
+
+## LES DENTS
+Page 1
+```
+SANS CELLULE
+FROIDE, L'ARCHE
+NE DÉCOLLERA
+JAMAIS.
+```
+Page 2
+```
+LA DERNIÈRE EST
+À VESTA, DE
+L'AUTRE CÔTÉ DES
+DENTS.
+```
+Page 3
+```
+LE JOUR TUE.
+JE VOLERAI BAS,
+À L'OMBRE DES
+CRÊTES.
+```
+
+## STATION VESTA
+Page 1
+```
+VESTA NE RÉPOND
+PLUS. LES
+VEILLEURS Y
+DORMENT.
+```
+Page 2
+```
+MA LAMPE LES
+RÉVEILLE. DANS
+LE NOIR, ILS ME
+PERDENT.
+```
+Page 3
+```
+TROIS FUSIBLES,
+LA CELLULE, ET
+SORTIR AVANT
+L'AUBE.
+```
+
+## LA MER DE VERRE
+Page 1
+```
+J'AI LA CELLULE.
+MAIS L'AUBE EST
+DERRIÈRE MOI.
+```
+Page 2
+```
+PAS DE RELIEF
+ICI. SEULES LES
+ÉPAVES DONNENT
+DE L'OMBRE.
+```
+Page 3
+```
+LES PLAQUES
+BLEUES SONT
+FROIDES : JE LES
+VISE.
+```
+
+## VESPER
+Page 1
+```
+VESPER, ENFIN.
+LE SOLEIL Y EST
+ARRIVÉ AVANT
+MOI.
+```
+Page 2
+```
+L'ARCHE A TROIS
+PYLÔNES. JE DOIS
+PASSER DESSOUS
+POUR L'ALLUMER.
+```
+
+## L'HÉLIOSTAT
+Page 1
+```
+L'ARCHE EST
+PRÊTE. LÀ-HAUT,
+L'HÉLIOSTAT
+L'ATTEND.
+```
+Page 2
+```
+IL RENVOIE LE
+SOLEIL SUR NOUS.
+JE VAIS
+L'ÉTEINDRE.
+```
+
+## FIN, page commune
+```
+L'ARCHE EST
+PARTIE. DERRIÈRE
+ELLE, LE JOUR.
+```
+
+## FIN A (il manque une mémoire)
+```
+JE RESTE. IL Y A
+ENCORE DU
+COURRIER À
+PORTER.
+```
+
+## FIN B (les trois mémoires)
+```
+TROIS LETTRES
+N'AVAIENT PLUS
+PERSONNE. JE LES
+EMPORTE.
+```
+
+## CRÉDITS, pages INSPIRATIONS (5 lignes de 16)
+Page 1
+```
+COMANCHE,
+NOVALOGIC :
+VOL EN RELIEF.
+SNK : FENÊTRE
+PAR LIGNE.
+```
+Page 2
+```
+THOR, SHADOW OF
+DAWN : COULEURS,
+SON, MODE 7.
+/MIC : SON PAR
+DMA.
+```

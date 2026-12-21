@@ -1,0 +1,72 @@
+{
+ "nom": "champi",
+ "cadre": [
+  16,
+  16
+ ],
+ "dessin": [
+  16,
+  15
+ ],
+ "tuiles_uniques": 68,
+ "sprites_max_par_image": 8,
+ "calques": [
+  {
+   "nom": "violet",
+   "palette": [
+    "0x112",
+    "0x527",
+    "0x94C"
+   ]
+  },
+  {
+   "nom": "creme_taches",
+   "palette": [
+    "0xDDB",
+    "0xC8E",
+    "0xAF4"
+   ]
+  }
+ ],
+ "animations": {
+  "marche_bas": {
+   "images": 4,
+   "durees_ms": [
+    120,
+    120,
+    120,
+    120
+   ]
+  },
+  "marche_haut": {
+   "images": 4,
+   "durees_ms": [
+    120,
+    120,
+    120,
+    120
+   ]
+  },
+  "marche_droite": {
+   "images": 4,
+   "durees_ms": [
+    120,
+    120,
+    120,
+    120
+   ]
+  },
+  "spores_bas": {
+   "images": 3,
+   "durees_ms": [
+    150,
+    70,
+    90
+   ]
+  }
+ },
+ "notes": [
+  "forme du concept g1, couleurs changées (anti-ressemblance)",
+  "gauche = miroir H"
+ ]
+}

@@ -1,0 +1,36 @@
+/*
+ * ngpc.lcf - hw_calibration, OFFICIAL Toshiba toolchain (tulink syntax).
+ *
+ * far_code goes BEFORE far_const on purpose: main() is the first function in
+ * main.c, so it must land on the ROM entry point. The usual order (const first)
+ * parks the hex-font table at the entry and the CPU executes the font as code --
+ * an instant crash. See reference_homemade_rom_gotchas.
+ */
+
+memory
+{
+    io(RW)  : org=0x000000, len=0x000100
+    ram(RW) : org=0x004000, len=0x002800 /* v4 : code chaud f_ramc lie a 45C0..4FFF (copie au boot) ; */ /* 4000..57FF ; rz.asm 5800 ; OAM fantome 5E80..5FBF ; 6000.. fixes */
+    rom(RX) : org=@ENTREE@, len=@LONGUEUR@
+}
+
+sections
+{
+    far_area    org=0x004000                             : {*(f_area)}
+    far_code    org=@ENTREE@                             : {*(f_code)}
+    far_ramc    org=org(far_code)+sizeof(far_code)
+                addr=0x004380                            : {*(f_ramc)}
+    far_const   org=org(far_ramc)+sizeof(far_ramc)       : {*(f_const)}
+    far_data    org=org(far_const)+sizeof(far_const)
+                addr=org(far_area)+sizeof(far_area)      : {*(f_data)}
+
+    __DataROM_START = org(far_data);
+    __DataROM_END   = org(far_data)+sizeof(far_data);
+    __DataRAM_START = addr(far_data);
+    __Bss_START     = org(far_area);
+    __Bss_END       = org(far_area)+sizeof(far_area);
+    __DataRAM       = addr(far_data);
+    __RamcROM_START = org(far_ramc);
+    __RamcROM_END   = org(far_ramc)+sizeof(far_ramc);
+    __RamcRAM_START = addr(far_ramc);
+}
