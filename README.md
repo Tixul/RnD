@@ -2,7 +2,7 @@
 
 Experiments that push the **Neo Geo Pocket Color** beyond what its documentation suggests: more colours than the palettes allow, per-line effects without CPU, mode 7, polygons, voxel landscapes, a second processor put to work, sampled sound.
 
-49 labs with their sources, 46 of them with a ready-to-run ROM, and [16 games](#games) that put the techniques to work. By Tixul.
+52 labs with their sources, 49 of them with a ready-to-run ROM, and [16 games](#games) that put the techniques to work. By Tixul.
 
 | ![Textured voxel relief](labs/4-voxel/voxel-textured/screenshot.png) | ![Mode 7 at 60 fps](labs/3-rendering/mode7-60fps/screenshot.png) | ![Voxel canyon](labs/4-voxel/voxel-worlds/screenshot.png) | ![More colours, scrolling](labs/2-colours/palette-bands-scrolling/screenshot.png) |
 |:---:|:---:|:---:|:---:|
@@ -86,7 +86,10 @@ Flying over a height map, from the first engine to textured mountains.
 | [voxel-mix](labs/4-voxel/voxel-mix/) | Four worlds, bosses, capsules, sounds, adaptive cost control at 30 fps. | **console, with a reservation** (an earlier version works on a console but its scenery is hard to read; this version, reworked for that, has not been tried yet) | [Voxel Terrain](docs/Voxel-Terrain.md#3-holding-the-frame-rate) |
 | [voxel-readable](labs/4-voxel/voxel-readable/) | Four flying events over islands: high camera, few materials, one palette per tile chosen by material and distance. | emulator only | [Voxel Terrain](docs/Voxel-Terrain.md#6-a-material-engine-for-calm-flight) |
 | [voxel-textured](labs/4-voxel/voxel-textured/) | Every screen line reads its own texel along the ray: fields, hedges, rock strata, sunlit mountains with sloped crests. | emulator only | [Voxel Terrain](docs/Voxel-Terrain.md#7-textured-relief) |
+| [voxel-horizon](labs/4-voxel/voxel-horizon/) | The textured engine brought down to walking height: horizon at line 62, an adventurer seen from behind looks for crystals. | emulator only | [Voxel Terrain](docs/Voxel-Terrain.md#72-a-lower-horizon-to-walk-in) |
 | [voxel-oblique](labs/4-voxel/voxel-oblique/) | The height map is projected once on the PC; the console scrolls the result at 60 fps and keeps the heights for the flight. | emulator only | [Voxel Terrain](docs/Voxel-Terrain.md#8-the-other-answer-precomputed-oblique-view) |
+| [voxel-diorama](labs/4-voxel/voxel-diorama/) | A terraced world rendered once in 3/4 view; an adventurer walks and jumps in it, hidden to the pixel by the scenery in front of him. | emulator only | [Voxel Terrain](docs/Voxel-Terrain.md#81-the-diorama-a-prerendered-world-to-live-in) |
+| [voxel-seaplane](labs/4-voxel/voxel-seaplane/) | A seaplane over the diorama: real altitude, shadow on the relief, three events with clock, scores and medals. | emulator only | [Voxel Terrain](docs/Voxel-Terrain.md#82-a-plane-over-the-diorama) |
 
 ### The Z80 as a coprocessor
 
@@ -191,7 +194,7 @@ Small games made to try the techniques in real conditions: with input, collision
 | [Per-Line DMA](docs/Per-Line-DMA.md) | two flows per line, gradients, window masks |
 | [More Colours](docs/More-Colours.md) | second plane, palette bands, alternating images |
 | [Real-Time Rendering](docs/Realtime-Rendering.md) | rotation, mode 7, polygons |
-| [Voxel Terrain](docs/Voxel-Terrain.md) | engines, frame rate, readability, texture |
+| [Voxel Terrain](docs/Voxel-Terrain.md) | engines, frame rate, readability, texture, a prerendered world to live in, screen changes without a lost frame |
 | [Z80 Coprocessor](docs/Z80-Coprocessor.md) | masks, paths, bullets, roads |
 | [Sampled Audio Mixer](docs/Sampled-Audio-Mixer.md) | stereo mixing by DMA |
 | [Sprites Beyond 64](docs/Sprites-Beyond-64.md) | recycling, chaining, software sprites |
@@ -201,10 +204,10 @@ The basics (registers, tiles, sound, tool chain) are in the [NGPC dev reference]
 
 ## Build
 
-You need Windows, Python 3.11 or later with `numpy` and `pillow`, and the official Toshiba TLCS-900 tool chain, which is **not** included. Set `THOME` to its folder (default `C:\t900`).
+You need Windows, Python 3.11 or later with `numpy` and `pillow` (plus `numba` for voxel-diorama and voxel-seaplane), and the official Toshiba TLCS-900 tool chain, which is **not** included. Set `THOME` to its folder (default `C:\t900`).
 
 ```
-pip install numpy pillow
+pip install numpy pillow numba
 python build_all.py                 # everything, about a minute
 python build_all.py window-mask     # one lab or one game
 ```
