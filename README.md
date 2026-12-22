@@ -4,11 +4,15 @@ Experiments that push the **Neo Geo Pocket Color** beyond what its documentation
 
 52 labs with their sources, 49 of them with a ready-to-run ROM, and [16 games](#games) that put the techniques to work. By Tixul.
 
+| [![A seaplane over a prerendered world](labs/4-voxel/voxel-seaplane/screenshot.png)](labs/4-voxel/voxel-seaplane/) | [![A world to walk in, 3/4 view](labs/4-voxel/voxel-diorama/screenshot.png)](labs/4-voxel/voxel-diorama/) | [![Oblique relief, 60 fps](labs/4-voxel/voxel-oblique/screenshot.png)](labs/4-voxel/voxel-oblique/) |
+|:---:|:---:|:---:|
+| **[A seaplane over a prerendered world](labs/4-voxel/voxel-seaplane/)** | **[A world to walk in, 3/4 view](labs/4-voxel/voxel-diorama/)** | **[Oblique relief, 60 fps](labs/4-voxel/voxel-oblique/)** |
+
 | ![Textured voxel relief](labs/4-voxel/voxel-textured/screenshot.png) | ![Mode 7 at 60 fps](labs/3-rendering/mode7-60fps/screenshot.png) | ![Voxel canyon](labs/4-voxel/voxel-worlds/screenshot.png) | ![More colours, scrolling](labs/2-colours/palette-bands-scrolling/screenshot.png) |
 |:---:|:---:|:---:|:---:|
 | [Textured voxel relief](labs/4-voxel/voxel-textured/) | [Mode 7 at 60 fps](labs/3-rendering/mode7-60fps/) | [Voxel canyon](labs/4-voxel/voxel-worlds/) | [More colours, scrolling](labs/2-colours/palette-bands-scrolling/) |
-| ![Polygons, no pixel drawn](labs/3-rendering/raster-polygons/screenshot.png) | ![Window as a light](labs/1-per-line/window-mask/screenshot.png) | ![Road by the Z80, all at once](labs/6-audio/full-mix-racer/screenshot.png) | ![Oblique relief, 60 fps](labs/4-voxel/voxel-oblique/screenshot.png) |
-| [Polygons, no pixel drawn](labs/3-rendering/raster-polygons/) | [Window as a light](labs/1-per-line/window-mask/) | [Road by the Z80, all at once](labs/6-audio/full-mix-racer/) | [Oblique relief, 60 fps](labs/4-voxel/voxel-oblique/) |
+| ![Polygons, no pixel drawn](labs/3-rendering/raster-polygons/screenshot.png) | ![Window as a light](labs/1-per-line/window-mask/screenshot.png) | ![Road by the Z80, all at once](labs/6-audio/full-mix-racer/screenshot.png) | ![Walking in the voxel relief](labs/4-voxel/voxel-horizon/screenshot.png) |
+| [Polygons, no pixel drawn](labs/3-rendering/raster-polygons/) | [Window as a light](labs/1-per-line/window-mask/) | [Road by the Z80, all at once](labs/6-audio/full-mix-racer/) | [Walking in the voxel relief](labs/4-voxel/voxel-horizon/) |
 | ![567 colours on screen](labs/1-per-line/two-dma-colours/screenshot.png) | ![Bullets by the Z80](labs/5-z80/z80-bullets/screenshot.png) | ![Path finding by the Z80](labs/5-z80/z80-pathfinding/screenshot.png) | ![Dogfight on the moon](labs/4-voxel/voxel-mix/screenshot.png) |
 | [567 colours on screen](labs/1-per-line/two-dma-colours/) | [Bullets by the Z80](labs/5-z80/z80-bullets/) | [Path finding by the Z80](labs/5-z80/z80-pathfinding/) | [Dogfight on the moon](labs/4-voxel/voxel-mix/) |
 | ![Sprite mirror per line](labs/1-per-line/sprite-layer-shift/screenshot.png) | ![304 moving sprites](labs/7-sprites/chained-roots/screenshot.png) | ![Bands, vertical scrolling](labs/2-colours/palette-bands-vertical/screenshot.png) | ![Readable voxel relief](labs/4-voxel/voxel-readable/screenshot.png) |
@@ -166,6 +170,16 @@ Small games made to try the techniques in real conditions: with input, collision
 | **ÉCLAT**: 239 scrolling colours, sampled sound | **COLOSSE**: bullets by the Z80, rotating core |
 | [![SPECTRE](games/spectre/screenshot.png)](games/spectre/) | [![ABYSSE](games/abysse/screenshot.png)](games/abysse/) |
 | **SPECTRE**: a translucent ghost | **ABYSSE**: light, paths and music on one Z80 |
+| [![BULLET HELL](games/bullet-hell/screenshot.png)](games/bullet-hell/) | [![PLEIN GAZ](games/plein-gaz/screenshot.png)](games/plein-gaz/) |
+| **BULLET HELL**: up to 112 enemy bullets, 30 fps held | **PLEIN GAZ**: road, hills, zoomed rivals, sampled engine |
+| [![VIRAGE](games/virage/screenshot.png)](games/virage/) | [![ROUTE](games/route/screenshot.png)](games/route/) |
+| **VIRAGE**: kart race on a mode 7 track | **ROUTE**: pseudo-3D road prepared by the Z80 |
+| [![LANTERNE](games/lanterne/screenshot.png)](games/lanterne/) | [![TRAQUE](games/traque/screenshot.png)](games/traque/) |
+| **LANTERNE**: a lantern made of the window | **TRAQUE**: mushrooms that find their way by the Z80 |
+| [![CARREFOUR](games/carrefour/screenshot.png)](games/carrefour/) | [![LES 5 ERREURS](games/cinq-erreurs/screenshot.png)](games/cinq-erreurs/) |
+| **CARREFOUR**: sprites shifted line by line | **LES 5 ERREURS**: two rich pictures on one screen |
+| [![BRAISE SOUS ZÉRO](games/braise-sous-zero/screenshot.png)](games/braise-sous-zero/) | |
+| **BRAISE SOUS ZÉRO**: curtains of frost sharing their motion | |
 
 | Game | What it is | Status | Techniques |
 |---|---|---|---|
