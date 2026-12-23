@@ -4,7 +4,7 @@ Four variants of the same picture, made to isolate the defect seen on a console.
 
 ![Where does the line between bands come from?](screenshot.png)
 
-- **Status:** emulator only (made for a console; no result reported yet)
+- **Status:** console (runs; which variants show the line is not reported yet)
 - **Controls:** The modes follow each other automatically. A: next variant. B: text on / off.
 - **ROM:** [roms/palette-bands-diagnostic.ngc](../../../roms/palette-bands-diagnostic.ngc)
 - **How it works:** [More Colours](../../../docs/More-Colours.md#33-the-visible-line-between-bands)

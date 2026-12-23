@@ -282,7 +282,45 @@ Budget: one buffer every two frames = 398 lines. First attempt: 43 missed frames
 Profile per function first (emulator instruction records + breakpoint on the frame function): the guess was
 "the actors", the largest single item was the game logic running twice from the cartridge.
 
-## 10. Choosing
+## 10. Vector Lines Into Tiles Taken on Demand
+
+*Status: console (smooth with 4 objects; every image pixel-exact against a Python twin in the emulator).*
+
+Wireframe objects in the style of the vector arcade machines, drawn segment by segment (Bresenham) by the main
+CPU. No sprite, one plane:
+
+- the object area is 20 × 17 cells of plane 1; an **empty cell stays on tile 0**. The first pixel that falls in a
+  cell takes the next tile of a pool, clears it and records its VRAM address in a cell table in RAM (17 rows of 32
+  words); a list keeps which cell took each tile;
+- **two pools** (tiles 1-215 and 216-430): the next image is drawn into the hidden pool. In the VBlank the map words
+  of the new image's cells are written and those of the old image cleared, **from the allocation lists**: no scan
+  of the map, at most 25 lines;
+- the line kernel is **generated** (3 KB) and copied to RAM: four families (x-major up and down, y-major left and
+  right), eight pixel positions unrolled per tile byte. In x-major lines the pixels of one byte gather in a
+  register and the byte is written once (one OR per byte instead of one per pixel); the entry point is taken from
+  a table; the minor step and the change of cell sit outside the unrolled body, reached by short jumps;
+- geometry in assembly: two-axis rotation with 8-bit products from a 320-step sine table, perspective from a table
+  of reciprocals, about 700 cycles per vertex. The counters are drawn with a **vector font** by the same kernel
+  at start-up.
+
+| Scene | Edges | Pixels | Cost (lines) | Images per second |
+|---|---|---|---|---|
+| 1 cube | 12 | 307 | 73 | 60 |
+| 2 objects | 24 | 613 | 157 | 60 |
+| 4 objects | 65 | 1 396 | 347 | 30 |
+| large icosahedron | 30 | 1 038 | 231 | 30 |
+| 2 objects, kernel in C | 24 | 606 | 1 016 | 10 |
+
+**Ceiling at 60 fps: about 2 small objects, 25-30 edges, 600-700 pixels.** A steady 30 fps (one image every two
+frames, thanks to the two pools) looks smooth for wireframe: 4 objects were found smooth on a console. Where the
+time goes: 22-27 cycles per pixel in x-major lines, 33-36 in y-major, ~500 to start a segment, 200-250 per tile
+taken. The large icosahedron went from 880 lines to 601 by calling the kernel **at its RAM address** (it had been
+copied but was still called in the cartridge: nothing breaks, it is just twice as slow), then to 225 by unrolling.
+
+Next steps not taken: start data computed once per vertex (edges share vertices), rotation by product tables,
+pure 2D shapes (no geometry), short debris lines.
+
+## 11. Choosing
 
 | Wanted | Technique | Cost |
 |---|---|---|
@@ -293,6 +331,7 @@ Profile per function first (emulator instruction records + breakpoint on the fra
 | Rotating solid, title, ship | Raster polygons | ~70 %, both planes |
 | Flying inside a corridor or canyon, 3D enemies | Inside view + 3D actors in sprites (+ Z80 scroll table) | 30 fps, ~100 % of a 2-frame buffer |
 | A showcase model on a title screen | Precomputed turn, regions switched by scroll | one copy per frame |
+| Wireframe objects, vector style | Lines into tiles taken on demand, two pools | 2 objects at 60 fps, 4 at 30 |
 
 ## See Also
 

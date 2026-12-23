@@ -4,7 +4,7 @@
 > affordable, how to hold a fixed frame rate, and why the first versions were hard to read.
 
 **Status.** The engine of §1 to §4 is *console*: the version with a boss, Z80 particles and music was confirmed on hardware. The
-readability work (§5), the flying-trials engine (§6), the textured relief and its walking variant (§7), the oblique view and the diorama built on it (§8) are *emulator only* so far. Labels are defined in
+readability work (§5), the flying-trials engine (§6), the textured relief and its walking variant (§7) and the walking diorama (§8.1) are *emulator only* so far; the oblique view (§8) and the seaplane over the diorama (§8.2-8.3) work on a console. Labels are defined in
 the [Overview](Overview.md).
 
 The principle is that of *Comanche* (NovaLogic, 1992): a height map, one ray per screen column, painted from near to far. Everything
@@ -191,7 +191,7 @@ The picture stays at 20 fps; near rock is still made of large blocks.
 
 ## 8. The Other Answer: Precomputed Oblique View
 
-*Emulator only.* If turning is not needed, project the relief **offline** (oblique view, cliff faces, cast shadows), cut it into tiles, and let the hardware scroll it.
+*Console.* If turning is not needed, project the relief **offline** (oblique view, cliff faces, cast shadows), cut it into tiles, and let the hardware scroll it.
 
 - **60 fps, CPU almost free**, best readability of all.
 - A height map stays available for the game: the shadow of the helicopter follows the ground and moves away with altitude.
@@ -240,7 +240,7 @@ Video memory ends full (512 of 512 tiles): 420 for the streamed scenery, the res
 
 ### 8.2 A Plane over the Diorama
 
-*Emulator only.* The walker replaced by a seaplane, on a world rendered by the same program with a more tilted camera (0.34 instead of 0.42) and a relief 1.4 times higher.
+*Console* (the best-looking voxel result on hardware so far). The walker replaced by a seaplane, on a world rendered by the same program with a more tilted camera (0.34 instead of 0.42) and a relief 1.4 times higher.
 
 - **Sprite from a 3D mock-up.** A concept image is redrawn by a small model of ellipsoids and boxes, lit by its normals and projected **with the world's own projection** (line = 0.34 × y − z):
   16 headings × 3 bank angles × 2 propeller frames = 96 frames of 24 × 24 (3 × 3 tiles, 3 layers + masks, 640 bytes each). Going from 24 × 32 to 24 × 24 cut the masking cost by a quarter.

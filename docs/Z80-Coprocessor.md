@@ -20,6 +20,7 @@ Status labels are defined in the [Overview](Overview.md).
 | Full arcade road (curves, hills, stripes) | n/a | ≤ 2.4 % | 57 % avg, 70 % worst | console, inside a mix |
 | Particles over a rendered landscape | n/a | one table copy | light | console, inside a mix |
 | Scroll table of a 3D corridor | ~104 lines per buffer | ~50 | ~34 % with music | emulator only |
+| Infinite world, one strip of 26 tiles | ~1.2 frames per strip (43-100 %) | ~0 | 25-70 % | emulator only (slower version: console) |
 
 Fair comparison: the C reference runs from the cartridge and is slow. Hand-written assembly copied
 to RAM would be several times faster than that C. The point is that work on the Z80 is **free for
@@ -207,6 +208,62 @@ actors, the Z80 sometimes finished too late (14 missed frames in 3 000).
 Result: main CPU 104 → ~50 lines per buffer (worst 126 → 75); Z80 busy ~34 % with music; one 136-line table ≈ 205
 Z80 cycles per line. Caution: the emulator charges no wait to the main CPU for accesses to `0x7000-0x7FFF`
 (each access suspends the Z80 on hardware); the ~100 bytes written per buffer may cost a few more lines on a console.
+
+## 11. An Infinite World
+
+*Status: emulator only; an earlier version, twice as slow, ran on the console.*
+
+A top-down world of 65 536 × 65 536 tiles (a torus), four biomes, nothing stored. The plane keeps a
+26 × 26 window around the camera; when the camera moves, the main CPU asks for a **strip** (one column
+or one row of 26 tiles entering the margin) and copies the 26 codes and 26 biomes the Z80 returns
+into the map through a table (biome, code) → map word. Lab: [z80-infinite-world](../labs/5-z80/z80-infinite-world/).
+
+**The world function**, all integers, written three times (Python twin, Z80, C) and checked equal:
+
+- heights live on tile **corners**: two octaves of hashed values on grids of 16 and 4 tiles, mixed by an
+  **exact** bilinear interpolation (no rounding until the end, so a column strip and a row strip give
+  the same value at the same corner);
+- a third, very wide octave (grid of 64) is the **climate**: a 256-byte table gives the biome and a height
+  **cap** near every biome border, which turns the border into a river of deep water. The climate moves by
+  at most 4 per tile, so both sides of a border are deep water, whose tiles are the same in every biome:
+  the change of biome cannot be seen;
+- each tile picks its graphic from the levels of its 4 corners (**marching squares**): code = lowest level
+  × 16 + mask of the corners above it; 16 palettes (one per pair of neighbouring levels) and 33 tiles.
+
+**Making the Z80 fast** (one strip: 81 000 → 42 000 cycles):
+
+- **Self-modifying grid code.** At the start of a strip the Z80 writes into its own code the hash
+  constants of that strip and the k slots of a Horner multiply: each slot is `add hl, de` or `nop`
+  depending on one bit of the fractional coordinate, after an `add hl, hl`. Starting from the left
+  value, the same loop computes `left << k + (right − left) × f`. One body per octave and per
+  direction; code in RAM has no cache to flush.
+- **Share the hash.** Half of the 4-lookup hash depends only on the fixed coordinate (column strips:
+  computed once per strip) or is common to the two corner lines (row strips).
+- **Steps computed in the grid loop**, the first "step" (previous value = 0) keeping the start value.
+- **One loop per line** for climate, cap and level; levels stored × 16 so the tile code is `min | mask`;
+  tiles reuse the 2 corners shared with the previous tile; flat tiles (58 %) skip min and mask.
+- **Line cache.** Corner line A + 1 of strip A is corner line A of strip A + 1. The Z80 keeps one line
+  per strip type, the one the direction of travel will need next, in unused bytes of the request
+  blocks: 56 % of the requests reuse it.
+- **A smaller window** (26 tiles instead of 32): shorter strips, at the price of a thinner margin.
+
+Results (calibrated emulator, every visible tile checked against the twin at every frame, music writes
+identical to the reference): 0.74-0.80 frame of Z80 per strip, at most ~75-80 strips per second; at
+6 pixels per frame the Z80 is busy ~70 % and the camera never waits, while the same strips computed in
+C on the main CPU (~1.2 frames each) take all its time and the camera stalls ~130 times in 9 s.
+
+Lessons:
+
+- **Measure the Z80 by sampling its program counter**, not by counting turns of its wait loop: that
+  loop does not cost the same in every mode, and the estimate was 20 % too high. A unit test that runs
+  the Z80 code alone, cycle exact, against the twin made each optimisation safe.
+- **Do the camera and the scroll first in VBlank.** Refilling the music ring and copying two strips
+  before writing the scroll registers pushed the write into the next frame (a 2-line tear) once the
+  song got busier.
+- **Reading the raster line `0x8009`:** the frame counter is incremented at the start of the VBlank
+  interrupt (line 152); at lines 152-153 it may not be yet. Read again there, or time stamps jump back.
+- 4 KB is tight: four code areas, a 48-byte stack (deepest use ~20 bytes), the cache in the holes of
+  the request blocks.
 
 ## See Also
 

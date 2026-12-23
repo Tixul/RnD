@@ -60,10 +60,14 @@ the code-in-RAM figures.
 | Inside view (corridor, canyon), middle colour per line | emulator only | 50-104 lines per 30 fps buffer | [§6](Realtime-Rendering.md) |
 | 3D actors drawn into sprites, precomputed far, real time near | emulator only | 140-150 lines per redraw | [§7](Realtime-Rendering.md) |
 | Turning model on a title screen | emulator only | one 864-word copy per frame | [§8](Realtime-Rendering.md) |
+| Vector lines into tiles taken on demand | console | 157 lines for 2 objects (60 fps) | [§10](Realtime-Rendering.md) |
 | Z80 scroll table of a corridor | emulator only | main CPU 104 → ~50 lines | [§10](Z80-Coprocessor.md) |
+| Infinite world computed by the Z80 | emulator only (slower version: console) | ~0 (C: 43-100 %) | [§11](Z80-Coprocessor.md#11-an-infinite-world) |
 | Voxel terrain, combat engine | console, with a reservation: scenery hard to read | ~75 % at 30 fps | [§1-4](Voxel-Terrain.md) |
-| Voxel terrain: readable, textured, oblique versions | emulator only | up to 95 % | [§5-8](Voxel-Terrain.md) |
-| Precomputed diorama: pixel occlusion, seaplane, screen changes | emulator only | 30-65 % at 60 fps | [§8.1-8.3](Voxel-Terrain.md) |
+| Voxel terrain: readable and textured versions | emulator only | up to 95 % | [§5-7](Voxel-Terrain.md) |
+| Voxel terrain: precomputed oblique view | console | see page | [§8](Voxel-Terrain.md) |
+| Precomputed diorama: walker with pixel occlusion | emulator only | 30-65 % at 60 fps | [§8.1](Voxel-Terrain.md) |
+| Precomputed diorama: seaplane, screen changes without a lost frame | console | 30-65 % at 60 fps | [§8.2-8.3](Voxel-Terrain.md) |
 | Hot code in RAM | console, measured | × 1.6 to 1.8 faster | [§1](CPU-and-Memory-Techniques.md) |
 | Code overlays by CPU or DMA | console | gain +3 % in the test | [§2](CPU-and-Memory-Techniques.md) |
 | Collision scheduling, tile dictionaries, pose cache | emulator only | varies | [§3-7](CPU-and-Memory-Techniques.md) |
@@ -99,6 +103,8 @@ T = timer, D = micro-DMA channel. Everything is shared among these.
 | Precomputed diorama | | | music | all 512 tiles, 5 KB of hot code, 2 MB ROM |
 | Raster polygons | T0 T1 | D0 D1 | | both planes, window |
 | Inside view + 3D actors | T0 T1 | D0 D1 | scroll table (optional) | both planes, 192 tiles, 3 sprite shadow tables |
+| Vector lines | | | | one plane, 430 tiles, 3 KB of hot code |
+| Infinite world | | | 25-70 %, all its 4 KB | one plane, 33 tiles, 16 palettes |
 
 Timer3 usually clocks the Z80 driver; with the ultralight player it is free. Channel 3 was never needed.
 
@@ -158,6 +164,8 @@ Techniques here were written and measured independently unless noted; no third-p
 - **/Mic**, *udmadac* (2012): DAC playback by micro-DMA.
 - **SNK**, *Samurai Shodown! 2*: window size changed from a line interrupt, the hardware evidence that the window is taken per line.
 - **NovaLogic**, *Comanche* (1992): the voxel-space principle.
+- **W. E. Lorensen and H. E. Cline** (SIGGRAPH 1987, marching cubes): the corner-based tile choice of the infinite world is its 2D form, marching squares.
+- **J. E. Bresenham** (IBM Systems Journal, 1965): the line algorithm of the vector lines; the vector arcade machines in general for their look (genre only, no game in particular).
 - **Argonaut Software / Nintendo**, *Star Fox* (1993): the on-rails 3D shooter genre of the canyon test game (genre only, nothing else taken).
 - **Vicarious Visions**, *Tony Hawk's Pro Skater 2* (GBA, 2001): a prerendered isometric level plus a height map for the game, the model of the diorama.
 - Read for the voxel work (ideas only, no code): *Mars* (Tim Clarke, 1993) for colour by slope, Sik's voxel mech game on Mega Drive, juanmv94's GBA voxel demo, Tonc (Jasper Vijn) on GBA mode 7, Playdate landscape experiments.

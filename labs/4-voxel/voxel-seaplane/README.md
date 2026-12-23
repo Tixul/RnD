@@ -4,7 +4,7 @@ The prerendered world of voxel-diorama seen from a plane with a real altitude: i
 
 ![A seaplane over the diorama](screenshot.png)
 
-- **Status:** emulator only
+- **Status:** console
 - **Controls:** Menu: UP / DOWN choose ANNEAUX, CRISTAUX, AMERRISSAGE or LES TROIS (the three in a row), A take off. In flight: D-pad = the direction to head for (the plane turns towards it and never stops), A climb, B dive, OPTION = high clouds in parallax <-> the former low cloud with its shadow on the ground. Results: A continue. Untouched for 6 s on the menu: demo of the three events.
 - **ROM:** [roms/voxel-seaplane.ngc](../../../roms/voxel-seaplane.ngc)
 - **How it works:** [Voxel Terrain](../../../docs/Voxel-Terrain.md#82-a-plane-over-the-diorama)

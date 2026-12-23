@@ -2,7 +2,7 @@
 
 Experiments that push the **Neo Geo Pocket Color** beyond what its documentation suggests: more colours than the palettes allow, per-line effects without CPU, mode 7, polygons, voxel landscapes, a second processor put to work, sampled sound.
 
-52 labs with their sources, 49 of them with a ready-to-run ROM, and [18 games](#games) that put the techniques to work. By Tixul.
+54 labs with their sources, 51 of them with a ready-to-run ROM, and [18 games](#games) that put the techniques to work. By Tixul.
 
 | [![A seaplane over a prerendered world](labs/4-voxel/voxel-seaplane/screenshot.png)](labs/4-voxel/voxel-seaplane/) | [![A world to walk in, 3/4 view](labs/4-voxel/voxel-diorama/screenshot.png)](labs/4-voxel/voxel-diorama/) | [![Oblique relief, 60 fps](labs/4-voxel/voxel-oblique/screenshot.png)](labs/4-voxel/voxel-oblique/) |
 |:---:|:---:|:---:|
@@ -15,8 +15,8 @@ Experiments that push the **Neo Geo Pocket Color** beyond what its documentation
 | [Polygons, no pixel drawn](labs/3-rendering/raster-polygons/) | [Window as a light](labs/1-per-line/window-mask/) | [Road by the Z80, all at once](labs/6-audio/full-mix-racer/) | [Walking in the voxel relief](labs/4-voxel/voxel-horizon/) |
 | ![567 colours on screen](labs/1-per-line/two-dma-colours/screenshot.png) | ![Bullets by the Z80](labs/5-z80/z80-bullets/screenshot.png) | ![Path finding by the Z80](labs/5-z80/z80-pathfinding/screenshot.png) | ![Dogfight on the moon](labs/4-voxel/voxel-mix/screenshot.png) |
 | [567 colours on screen](labs/1-per-line/two-dma-colours/) | [Bullets by the Z80](labs/5-z80/z80-bullets/) | [Path finding by the Z80](labs/5-z80/z80-pathfinding/) | [Dogfight on the moon](labs/4-voxel/voxel-mix/) |
-| ![Sprite mirror per line](labs/1-per-line/sprite-layer-shift/screenshot.png) | ![304 moving sprites](labs/7-sprites/chained-roots/screenshot.png) | ![Bands, vertical scrolling](labs/2-colours/palette-bands-vertical/screenshot.png) | ![Readable voxel relief](labs/4-voxel/voxel-readable/screenshot.png) |
-| [Sprite mirror per line](labs/1-per-line/sprite-layer-shift/) | [304 moving sprites](labs/7-sprites/chained-roots/) | [Bands, vertical scrolling](labs/2-colours/palette-bands-vertical/) | [Readable voxel relief](labs/4-voxel/voxel-readable/) |
+| ![Sprite mirror per line](labs/1-per-line/sprite-layer-shift/screenshot.png) | ![304 moving sprites](labs/7-sprites/chained-roots/screenshot.png) | ![Bands, vertical scrolling](labs/2-colours/palette-bands-vertical/screenshot.png) | ![Wireframe vector lines](labs/3-rendering/vector-lines/screenshot.png) |
+| [Sprite mirror per line](labs/1-per-line/sprite-layer-shift/) | [304 moving sprites](labs/7-sprites/chained-roots/) | [Bands, vertical scrolling](labs/2-colours/palette-bands-vertical/) | [Wireframe vector lines](labs/3-rendering/vector-lines/) |
 
 Screenshots come from an emulator, enlarged twice and otherwise untouched. Many techniques have nothing to show: they save time or memory, or are heard.
 
@@ -61,13 +61,13 @@ Pictures beyond the 16 palettes of a plane, and tools to pack them.
 | [palette-bands](labs/2-colours/palette-bands/) | Eight fresh palettes for every row of tiles: about three times more colours, and the game keeps most of its CPU. | emulator only (the scrolling version is the one seen on a console) | [More Colours](docs/More-Colours.md#3-palette-bands-eight-palettes-per-tile-row) |
 | [palette-bands-scrolling](labs/2-colours/palette-bands-scrolling/) | A 256-pixel wide stage in four versions: 16 palettes, bands, bands + second plane, two planes alone. | **console, with a reservation** (the two-plane mode is perfect; a line is visible between bands) | [More Colours](docs/More-Colours.md#3-palette-bands-eight-palettes-per-tile-row) |
 | [palette-bands-vertical](labs/2-colours/palette-bands-vertical/) | The band interrupts follow the tile rows pixel by pixel while the picture scrolls vertically. | **console** | [More Colours](docs/More-Colours.md#4-bands-with-fine-vertical-scrolling) |
-| [palette-bands-diagnostic](labs/2-colours/palette-bands-diagnostic/) | Four variants of the same picture, made to isolate the defect seen on a console. | emulator only (made for a console; no result reported yet) | [More Colours](docs/More-Colours.md#33-the-visible-line-between-bands) |
+| [palette-bands-diagnostic](labs/2-colours/palette-bands-diagnostic/) | Four variants of the same picture, made to isolate the defect seen on a console. | **console** (runs; which variants show the line is not reported yet) | [More Colours](docs/More-Colours.md#33-the-visible-line-between-bands) |
 | [temporal-blend](labs/2-colours/temporal-blend/) | Test cards: which colour gaps does the LCD blend, and which ones flicker? | **console, with a reservation** (slight flicker) | [More Colours](docs/More-Colours.md#7-the-time-axis-two-images-alternating-at-60-hz) |
 | [palette-packing](labs/2-colours/palette-packing/) | A compiler that splits sprites and packs their colours so that more combinations fit in 16 palettes. | emulator only | [More Colours](docs/More-Colours.md#8-fitting-more-colour-combinations-into-16-palettes) |
 
 ### Real-time rendering
 
-Rotation, scaling, perspective floors and filled polygons, computed on the console.
+Rotation, scaling, perspective floors, filled polygons and vector lines, computed on the console.
 
 | Lab | What it does | Status | Doc |
 |---|---|---|---|
@@ -77,6 +77,7 @@ Rotation, scaling, perspective floors and filled polygons, computed on the conso
 | [mode7-lod](labs/3-rendering/mode7-lod/) | Far rows are drawn in wider blocks: less work where nobody can see it. | **console, inside a mix** (through the 60 fps engine) | [Realtime Rendering](docs/Realtime-Rendering.md#42-level-of-detail) |
 | [mode7-60fps](labs/3-rendering/mode7-60fps/) | Unrolled kernel, drawn straight into the hidden tile set, three levels of detail. | **console, inside a mix** | [Realtime Rendering](docs/Realtime-Rendering.md#43-getting-to-a-locked-60-fps) |
 | [raster-polygons](labs/3-rendering/raster-polygons/) | The edges are made by per-line scroll and window: solid shaded faces at 60 fps. | **console** | [Realtime Rendering](docs/Realtime-Rendering.md#5-filled-polygons-without-drawing-a-pixel) |
+| [vector-lines](labs/3-rendering/vector-lines/) | Wireframe 3D drawn line by line into tiles taken on demand: 2 objects at 60 fps, 4 at a steady 30. | **console** | [Realtime Rendering](docs/Realtime-Rendering.md#10-vector-lines-into-tiles-taken-on-demand) |
 
 ### Voxel landscapes
 
@@ -91,9 +92,9 @@ Flying over a height map, from the first engine to textured mountains.
 | [voxel-readable](labs/4-voxel/voxel-readable/) | Four flying events over islands: high camera, few materials, one palette per tile chosen by material and distance. | emulator only | [Voxel Terrain](docs/Voxel-Terrain.md#6-a-material-engine-for-calm-flight) |
 | [voxel-textured](labs/4-voxel/voxel-textured/) | Every screen line reads its own texel along the ray: fields, hedges, rock strata, sunlit mountains with sloped crests. | emulator only | [Voxel Terrain](docs/Voxel-Terrain.md#7-textured-relief) |
 | [voxel-horizon](labs/4-voxel/voxel-horizon/) | The textured engine brought down to walking height: horizon at line 62, an adventurer seen from behind looks for crystals. | emulator only | [Voxel Terrain](docs/Voxel-Terrain.md#72-a-lower-horizon-to-walk-in) |
-| [voxel-oblique](labs/4-voxel/voxel-oblique/) | The height map is projected once on the PC; the console scrolls the result at 60 fps and keeps the heights for the flight. | emulator only | [Voxel Terrain](docs/Voxel-Terrain.md#8-the-other-answer-precomputed-oblique-view) |
+| [voxel-oblique](labs/4-voxel/voxel-oblique/) | The height map is projected once on the PC; the console scrolls the result at 60 fps and keeps the heights for the flight. | **console** | [Voxel Terrain](docs/Voxel-Terrain.md#8-the-other-answer-precomputed-oblique-view) |
 | [voxel-diorama](labs/4-voxel/voxel-diorama/) | A terraced world rendered once in 3/4 view; an adventurer walks and jumps in it, hidden to the pixel by the scenery in front of him. | emulator only | [Voxel Terrain](docs/Voxel-Terrain.md#81-the-diorama-a-prerendered-world-to-live-in) |
-| [voxel-seaplane](labs/4-voxel/voxel-seaplane/) | A seaplane over the diorama: real altitude, shadow on the relief, three events with clock, scores and medals. | emulator only | [Voxel Terrain](docs/Voxel-Terrain.md#82-a-plane-over-the-diorama) |
+| [voxel-seaplane](labs/4-voxel/voxel-seaplane/) | A seaplane over the diorama: real altitude, shadow on the relief, three events with clock, scores and medals. | **console** | [Voxel Terrain](docs/Voxel-Terrain.md#82-a-plane-over-the-diorama) |
 
 ### The Z80 as a coprocessor
 
@@ -108,6 +109,7 @@ The sound CPU computes tables, masks, paths, bullets or a road, and still plays 
 | [z80-bullets](labs/5-z80/z80-bullets/) | 63 bullets moved, tested and written as sprite entries by the Z80; the main CPU copies 252 bytes. | **console, inside a mix** | [Z80 Coprocessor](docs/Z80-Coprocessor.md#6-bullet-engine) |
 | [z80-road](labs/5-z80/z80-road/) | Bends, hills and dips computed line by line by the Z80, music included. | **console, inside a mix** (through full-mix-racer) | [Z80 Coprocessor](docs/Z80-Coprocessor.md#7-an-arcade-road) |
 | [z80-road-rivals](labs/5-z80/z80-road-rivals/) | The Z80 also tells where each depth lands on screen: two rival karts are zoomed and hidden behind crests. | **console, inside a mix** (through full-mix-racer) | [Z80 Coprocessor](docs/Z80-Coprocessor.md#7-an-arcade-road) |
+| [z80-infinite-world](labs/5-z80/z80-infinite-world/) | A world of 65 536 × 65 536 tiles in four biomes, nothing stored: the Z80 computes each new strip while playing the music, fast enough for 6 pixels per frame. | emulator only (slower version: **console**) | [Z80 Coprocessor](docs/Z80-Coprocessor.md#11-an-infinite-world) |
 
 ### Sampled sound
 
@@ -211,7 +213,7 @@ Small games made to try the techniques in real conditions: with input, collision
 | [Overview](docs/Overview.md) | status, cost and resources of each technique, how to combine them, failures |
 | [Per-Line DMA](docs/Per-Line-DMA.md) | two flows per line, gradients, window masks |
 | [More Colours](docs/More-Colours.md) | second plane, palette bands, alternating images |
-| [Real-Time Rendering](docs/Realtime-Rendering.md) | rotation, mode 7, polygons |
+| [Real-Time Rendering](docs/Realtime-Rendering.md) | rotation, mode 7, polygons, vector lines |
 | [Voxel Terrain](docs/Voxel-Terrain.md) | engines, frame rate, readability, texture, a prerendered world to live in, screen changes without a lost frame |
 | [Z80 Coprocessor](docs/Z80-Coprocessor.md) | masks, paths, bullets, roads |
 | [Sampled Audio Mixer](docs/Sampled-Audio-Mixer.md) | stereo mixing by DMA |

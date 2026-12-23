@@ -4,7 +4,7 @@ The height map is projected once on the PC; the console scrolls the result at 60
 
 ![Precomputed oblique view](screenshot.png)
 
-- **Status:** emulator only
+- **Status:** console
 - **Controls:** D-pad: fly in 8 directions. A: missile. B: climb. Untouched for 5 s: demo.
 - **ROM:** [roms/voxel-oblique.ngc](../../../roms/voxel-oblique.ngc)
 - **How it works:** [Voxel Terrain](../../../docs/Voxel-Terrain.md#8-the-other-answer-precomputed-oblique-view)
