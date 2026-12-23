@@ -1,0 +1,50 @@
+/*
+ * ngpc.lcf - GALERIE. Hot C copied to RAM (method of Flammeche / CAP COUCHANT), in THREE parts:
+ *   far_ramc (f_ramc) : shared (line clock, sprites), just after the variables (far_data must stay
+ *                      EMPTY: no initialised variable, checked by the bench), copied at boot ;
+ *   far_ramA (f_ramA) : the title cube (compute, empty, next_edges), copied at boot ;
+ *   far_ramB (f_ramB) : the hottest C of the gallery, copied at boot.
+ *   (tulink refuses two sections at the same address: no overlay.) End <= 0x5F00 (table SXT ; V8T at 0x69D0, after the kernel),
+ *   checked by the bench. Base: OFFICIAL Toshiba toolchain (tulink syntax).
+ *
+ * far_code goes BEFORE far_const on purpose: main() is the first function in
+ * main.c, so it must land on the ROM entry point (see reference_homemade_rom_gotchas).
+ */
+
+memory
+{
+    io(RW)  : org=0x000000, len=0x000100
+    ram(RW) : org=0x004000, len=0x001E40
+    rom(RX) : org=0x200040, len=0x1EFFC0
+}
+
+sections
+{
+    far_area    org=0x004000                             : {*(f_area)}
+    far_code    org=0x200040                             : {*(f_code)}
+    far_ramc    org=org(far_code)+sizeof(far_code)
+                addr=org(far_area)+sizeof(far_area)      : {*(f_ramc)}
+    far_ramA    org=org(far_ramc)+sizeof(far_ramc)
+                addr=addr(far_ramc)+sizeof(far_ramc)     : {*(f_ramA)}
+    far_ramB    org=org(far_ramA)+sizeof(far_ramA)
+                addr=addr(far_ramA)+sizeof(far_ramA)     : {*(f_ramB)}
+    far_const   org=org(far_ramB)+sizeof(far_ramB)       : {*(f_const)}
+    far_data    org=org(far_const)+sizeof(far_const)
+                addr=org(far_area)+sizeof(far_area)      : {*(f_data)}
+
+    __DataROM_START = org(far_data);
+    __DataROM_END   = org(far_data)+sizeof(far_data);
+    __DataRAM_START = addr(far_data);
+    __Bss_START     = org(far_area);
+    __Bss_END       = org(far_area)+sizeof(far_area);
+    __DataRAM       = addr(far_data);
+    __RamcROM_START = org(far_ramc);
+    __RamcROM_END   = org(far_ramc)+sizeof(far_ramc);
+    __RamcRAM_START = addr(far_ramc);
+    __RamAROM_START = org(far_ramA);
+    __RamAROM_END   = org(far_ramA)+sizeof(far_ramA);
+    __RamBROM_START = org(far_ramB);
+    __RamBROM_END   = org(far_ramB)+sizeof(far_ramB);
+    __RamARAM_START = addr(far_ramA);
+    __RamBRAM_START = addr(far_ramB);
+}

@@ -11,6 +11,7 @@ Techniques here were written and measured independently unless noted; no third-p
 - **NovaLogic**, *Comanche* (1992): the voxel-space principle.
 - **Vicarious Visions**, *Tony Hawk's Pro Skater 2* on the Game Boy Advance (2001): a prerendered world paired with a height map, the idea behind voxel-diorama and voxel-seaplane. Also read for these, ideas only: the GBA voxel demo by juanmv94, Sik's voxel work on the Mega Drive, Tonc by Jasper Vijn (GBA mode 7), and 1-bit landscape experiments on the Playdate.
 - **Nintendo**, *Pilotwings* (1990): the idea of scored flying events (voxel-readable, voxel-horizon, voxel-seaplane). No graphics, sound, text or level taken.
+- **Argonaut / Nintendo**, *Star Fox* (1993): the genre of SILLAGE, a 3D rail shooter seen from behind the ship. Genre only: no graphics, sound, text, ship or level taken.
 
 ## Assets
 
@@ -18,4 +19,4 @@ The pictures, sprites and tiles in `common/art` and in the generators come from 
 
 ## Tools
 
-Built with the Toshiba TLCS-900 tool chain (not included), Python, NumPy, Pillow and Numba.
+Built with the Toshiba TLCS-900 tool chain (not included), Python, NumPy, Pillow, SciPy and Numba.

@@ -2,7 +2,7 @@
 
 Experiments that push the **Neo Geo Pocket Color** beyond what its documentation suggests: more colours than the palettes allow, per-line effects without CPU, mode 7, polygons, voxel landscapes, a second processor put to work, sampled sound.
 
-52 labs with their sources, 49 of them with a ready-to-run ROM, and [16 games](#games) that put the techniques to work. By Tixul.
+52 labs with their sources, 49 of them with a ready-to-run ROM, and [18 games](#games) that put the techniques to work. By Tixul.
 
 | [![A seaplane over a prerendered world](labs/4-voxel/voxel-seaplane/screenshot.png)](labs/4-voxel/voxel-seaplane/) | [![A world to walk in, 3/4 view](labs/4-voxel/voxel-diorama/screenshot.png)](labs/4-voxel/voxel-diorama/) | [![Oblique relief, 60 fps](labs/4-voxel/voxel-oblique/screenshot.png)](labs/4-voxel/voxel-oblique/) |
 |:---:|:---:|:---:|
@@ -178,8 +178,10 @@ Small games made to try the techniques in real conditions: with input, collision
 | **LANTERNE**: a lantern made of the window | **TRAQUE**: mushrooms that find their way by the Z80 |
 | [![CARREFOUR](games/carrefour/screenshot.png)](games/carrefour/) | [![LES 5 ERREURS](games/cinq-erreurs/screenshot.png)](games/cinq-erreurs/) |
 | **CARREFOUR**: sprites shifted line by line | **LES 5 ERREURS**: two rich pictures on one screen |
-| [![BRAISE SOUS ZÉRO](games/braise-sous-zero/screenshot.png)](games/braise-sous-zero/) | |
-| **BRAISE SOUS ZÉRO**: curtains of frost sharing their motion | |
+| [![BRAISE SOUS ZÉRO](games/braise-sous-zero/screenshot.png)](games/braise-sous-zero/) | [![GALERIE](games/galerie/screenshot.png)](games/galerie/) |
+| **BRAISE SOUS ZÉRO**: curtains of frost sharing their motion | **GALERIE**: a 3D mine ride with polygon rocks and gems |
+| [![SILLAGE](games/sillage/screenshot.png)](games/sillage/) | |
+| **SILLAGE**: a 3D rail shooter in a canyon | |
 
 | Game | What it is | Status | Techniques |
 |---|---|---|---|
@@ -199,6 +201,8 @@ Small games made to try the techniques in real conditions: with input, collision
 | [VIRAGE](games/virage/) | Kart race on a mode 7 track. | emulator only | [mode7-floor](labs/3-rendering/mode7-floor/), [mode7-lod](labs/3-rendering/mode7-lod/), [two-dma-colours](labs/1-per-line/two-dma-colours/), [z80-music-player](labs/5-z80/z80-music-player/) |
 | [PLEIN GAZ](games/plein-gaz/) | Everything at once: road, hills, zoomed rivals, sampled engine. | emulator only | [full-mix-racer](labs/6-audio/full-mix-racer/), [z80-road](labs/5-z80/z80-road/), [z80-road-rivals](labs/5-z80/z80-road-rivals/), [pcm-mixer](labs/6-audio/pcm-mixer/), [chained-roots](labs/7-sprites/chained-roots/), [z80-music-player](labs/5-z80/z80-music-player/) |
 | [BRAISE SOUS ZÉRO](games/braise-sous-zero/) | A small flame between moving curtains of frost. | emulator only | [shared-motion](labs/7-sprites/shared-motion/), [tile-audit](labs/8-cpu-memory/tile-audit/) |
+| [GALERIE](games/galerie/) | Down a mine shaft in 3D: no pixel drawn for the walls, rocks and gems as real polygon models. | emulator only | [raster-polygons](labs/3-rendering/raster-polygons/), [z80-scroll-tables](labs/5-z80/z80-scroll-tables/), [code-in-ram](labs/8-cpu-memory/code-in-ram/), [z80-music-player](labs/5-z80/z80-music-player/) |
+| [SILLAGE](games/sillage/) | A 3D rail shooter in a desert canyon, on the engine of GALERIE. | emulator only | [raster-polygons](labs/3-rendering/raster-polygons/), [z80-scroll-tables](labs/5-z80/z80-scroll-tables/), [code-in-ram](labs/8-cpu-memory/code-in-ram/), [z80-music-player](labs/5-z80/z80-music-player/) |
 
 ## Documentation
 
@@ -218,10 +222,10 @@ The basics (registers, tiles, sound, tool chain) are in the [NGPC dev reference]
 
 ## Build
 
-You need Windows, Python 3.11 or later with `numpy` and `pillow` (plus `numba` for voxel-diorama and voxel-seaplane), and the official Toshiba TLCS-900 tool chain, which is **not** included. Set `THOME` to its folder (default `C:\t900`).
+You need Windows, Python 3.11 or later with `numpy`, `pillow` and `scipy` (plus `numba` for voxel-diorama and voxel-seaplane), and the official Toshiba TLCS-900 tool chain, which is **not** included. Set `THOME` to its folder (default `C:\t900`).
 
 ```
-pip install numpy pillow numba
+pip install numpy pillow scipy numba
 python build_all.py                 # everything, about a minute
 python build_all.py window-mask     # one lab or one game
 ```
