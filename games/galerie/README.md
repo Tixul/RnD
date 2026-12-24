@@ -26,6 +26,8 @@ You fly a mine cart down a gallery, seen from inside in true perspective: walls,
 | [code-in-ram](../../labs/8-cpu-memory/code-in-ram/) | The 3D kernels (actors, triangles, sprite blocks) run from RAM, with their slopes patched into the instructions. |
 | [z80-music-player](../../labs/5-z80/z80-music-player/) | The same Z80 plays the music while it builds the tables. |
 
+Documentation: [Realtime Rendering §6-9](../../docs/Realtime-Rendering.md#6-an-inside-view-corridor-and-canyon), [Z80 Coprocessor §10](../../docs/Z80-Coprocessor.md#10-scroll-table-of-a-3d-corridor).
+
 ## Notes
 
 - **3D actors.** Rocks and gems are polygon models (9 to 11 vertices, 8 to 18 faces), drawn into a square of sprite tiles: rotation, projection, back faces removed, lighting from the top left (3 shades per face), filled triangles in assembly. Far away (8 and 16 pixels) they use images computed in advance by the same engine and stored in ROM, 16 headings by 8 tilts. Close up (24 and 32 pixels) they are drawn in real time. One actor is redrawn per buffer, a second one when time allows; the others keep their previous image. Their movement stays at 30 fps.

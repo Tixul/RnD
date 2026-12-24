@@ -2,7 +2,7 @@
 
   python build_all.py [name ...]        e.g.  python build_all.py window-mask mode7-60fps
 
-Needs Windows, the Toshiba tool chain (THOME, default C:\\t900) and Python 3.11+ with numpy, Pillow and SciPy (plus numba for voxel-diorama and voxel-seaplane).
+Needs Windows, the Toshiba tool chain (THOME, default C:\\t900) and Python 3.11+ with numpy, Pillow and SciPy (plus numba for voxel-diorama, voxel-seaplane, voxel-giant-diorama, voxel-turning-diorama and cloud-shadows).
 Each one also builds alone: run its build.ps1, the ROM lands in its bin/ folder.
 This script also copies the ROMs to roms/ and roms/games/.
 """

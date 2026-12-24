@@ -35,6 +35,8 @@ Original game in the 3D rail-shooter genre: name, ships, enemies, scenery, music
 | [code-in-ram](../../labs/8-cpu-memory/code-in-ram/) | The 3D kernels run from RAM. |
 | [z80-music-player](../../labs/5-z80/z80-music-player/) | The same Z80 plays the music. |
 
+Documentation: [Realtime Rendering §6-9](../../docs/Realtime-Rendering.md#6-an-inside-view-corridor-and-canyon), [Z80 Coprocessor §10](../../docs/Z80-Coprocessor.md#10-scroll-table-of-a-3d-corridor).
+
 ## Notes
 
 - **The ship.** 21 poses (7 rolls by 3 pitches) computed in advance in 3D (painter's order, 6 materials), 4 by 3 sprites, copied from the ROM every frame.

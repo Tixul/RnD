@@ -2,7 +2,7 @@
 
 Experiments that push the **Neo Geo Pocket Color** beyond what its documentation suggests: more colours than the palettes allow, per-line effects without CPU, mode 7, polygons, voxel landscapes, a second processor put to work, sampled sound.
 
-54 labs with their sources, 51 of them with a ready-to-run ROM, and [18 games](#games) that put the techniques to work. By Tixul.
+75 labs with their sources, 72 of them with a ready-to-run ROM, and [19 games](#games) that put the techniques to work. By Tixul.
 
 | [![A seaplane over a prerendered world](labs/4-voxel/voxel-seaplane/screenshot.png)](labs/4-voxel/voxel-seaplane/) | [![A world to walk in, 3/4 view](labs/4-voxel/voxel-diorama/screenshot.png)](labs/4-voxel/voxel-diorama/) | [![Oblique relief, 60 fps](labs/4-voxel/voxel-oblique/screenshot.png)](labs/4-voxel/voxel-oblique/) |
 |:---:|:---:|:---:|
@@ -51,6 +51,7 @@ Micro-DMA rewrites video registers during the H-blank, at almost no CPU cost.
 | [self-clocked-dma](labs/1-per-line/self-clocked-dma/) | Each transfer also reprograms the timer, so that only the useful lines cost something. | **console** (basic operation; looks right, not instrumented) | [Per Line DMA](docs/Per-Line-DMA.md#8-when-a-dense-table-is-not-the-answer) |
 | [sprite-layer-shift](labs/1-per-line/sprite-layer-shift/) | The global sprite offset is rewritten per line: mirrors, waves, and 128 visible sprites without touching OAM. | **console** | [Sprites and OAM](https://github.com/Tixul/NgpCraft_dev_ref/blob/main/docs/03_Graphics/Sprites-and-OAM.md) |
 | [timer-probe](labs/1-per-line/timer-probe/) | Diagnostic: when does a line interrupt really start, from C or assembly, ROM or RAM? | emulator only (made for a console; no result reported yet) | [Per Line DMA](docs/Per-Line-DMA.md#1-the-two-per-line-triggers) |
+| [mid-line-probe](labs/1-per-line/mid-line-probe/) | Diagnostic: does the video chip read the back colour, a palette, the scroll, the priority and the window once per line or pixel by pixel? | emulator only (made for a console photo) | [Per Line DMA](docs/Per-Line-DMA.md#10-probing-when-the-video-chip-reads-a-register) |
 
 ### More colours
 
@@ -95,6 +96,8 @@ Flying over a height map, from the first engine to textured mountains.
 | [voxel-oblique](labs/4-voxel/voxel-oblique/) | The height map is projected once on the PC; the console scrolls the result at 60 fps and keeps the heights for the flight. | **console** | [Voxel Terrain](docs/Voxel-Terrain.md#8-the-other-answer-precomputed-oblique-view) |
 | [voxel-diorama](labs/4-voxel/voxel-diorama/) | A terraced world rendered once in 3/4 view; an adventurer walks and jumps in it, hidden to the pixel by the scenery in front of him. | emulator only | [Voxel Terrain](docs/Voxel-Terrain.md#81-the-diorama-a-prerendered-world-to-live-in) |
 | [voxel-seaplane](labs/4-voxel/voxel-seaplane/) | A seaplane over the diorama: real altitude, shadow on the relief, three events with clock, scores and medals. | **console** | [Voxel Terrain](docs/Voxel-Terrain.md#82-a-plane-over-the-diorama) |
+| [voxel-giant-diorama](labs/4-voxel/voxel-giant-diorama/) | The seaplane world eight times larger (4096 × 2048) in a 4 MB ROM: tiles in the second chip, the occlusion table compressed from 2 MB to 789 KB. | emulator only | [Voxel Terrain](docs/Voxel-Terrain.md#84-a-world-eight-times-larger) |
+| [voxel-turning-diorama](labs/4-voxel/voxel-turning-diorama/) | The same ground rendered four times: OPTION turns the world by a quarter, the plane keeps its place and heading. | emulator only | [Voxel Terrain](docs/Voxel-Terrain.md#85-a-diorama-that-turns-by-quarters) |
 
 ### The Z80 as a coprocessor
 
@@ -110,6 +113,9 @@ The sound CPU computes tables, masks, paths, bullets or a road, and still plays 
 | [z80-road](labs/5-z80/z80-road/) | Bends, hills and dips computed line by line by the Z80, music included. | **console, inside a mix** (through full-mix-racer) | [Z80 Coprocessor](docs/Z80-Coprocessor.md#7-an-arcade-road) |
 | [z80-road-rivals](labs/5-z80/z80-road-rivals/) | The Z80 also tells where each depth lands on screen: two rival karts are zoomed and hidden behind crests. | **console, inside a mix** (through full-mix-racer) | [Z80 Coprocessor](docs/Z80-Coprocessor.md#7-an-arcade-road) |
 | [z80-infinite-world](labs/5-z80/z80-infinite-world/) | A world of 65 536 × 65 536 tiles in four biomes, nothing stored: the Z80 computes each new strip while playing the music, fast enough for 6 pixels per frame. | emulator only (slower version: **console**) | [Z80 Coprocessor](docs/Z80-Coprocessor.md#11-an-infinite-world) |
+| [z80-sand](labs/5-z80/z80-sand/) | 2 560 grains of falling sand simulated by the Z80 in its 4 KB while it plays the music, 1.6 times faster than the same simulation in C on the main CPU. | emulator only | [Z80 Coprocessor](docs/Z80-Coprocessor.md#12-falling-sand-simulated-by-the-z80) |
+| [z80-demo-effects](labs/5-z80/z80-demo-effects/) | Plasma, tunnel and colour bars: the Z80 computes the per-line scroll and the colours of every frame, the drawings never change. | emulator only | [Z80 Coprocessor](docs/Z80-Coprocessor.md#13-demo-effects-computed-by-the-z80) |
+| [z80-synth](labs/5-z80/z80-synth/) | The Z80 reaches the DAC through an interrupt and a micro-DMA: a 4-voice wavetable synth with echo, at 6.8 kHz. | emulator only | [Z80 Coprocessor](docs/Z80-Coprocessor.md#14-the-z80-gets-a-dac-a-wavetable-synth) |
 
 ### Sampled sound
 
@@ -120,6 +126,9 @@ PCM played by micro-DMA, mixed in software, on top of PSG music.
 | [dac-stream](labs/6-audio/dac-stream/) | 8 kHz stereo PCM without any CPU work per sample, with the Z80 playing music. | **console** | [Audio](https://github.com/Tixul/NgpCraft_dev_ref/blob/main/docs/04_Audio/Audio.md) |
 | [pcm-mixer](labs/6-audio/pcm-mixer/) | Five sampled voices mixed by the main CPU in 20 ms blocks and played by DMA. | **console, inside a mix** (through full-mix-racer) | [Sampled Audio Mixer](docs/Sampled-Audio-Mixer.md#1-architecture) |
 | [full-mix-racer](labs/6-audio/full-mix-racer/) | Z80 road and music, two per-line DMA flows, two scaled rivals and the mixer: engine, tyres, passing cars. | **console** | [Sampled Audio Mixer](docs/Sampled-Audio-Mixer.md#6-cost-and-priorities) |
+| [z80-sound-effects](labs/6-audio/z80-sound-effects/) | Sound effects that borrow a PSG voice from the Z80 music and give it back, through shadow registers. | emulator only | [Sampled Audio Mixer](docs/Sampled-Audio-Mixer.md#9-sound-effects-over-the-z80-music) |
+| [z80-dac-samples](labs/6-audio/z80-dac-samples/) | The Z80 is the sample clock: each of its writes sends one sample by micro-DMA, the pitch is the length of its loop. | emulator only | [Sampled Audio Mixer](docs/Sampled-Audio-Mixer.md#10-a-sampler-clocked-by-the-z80) |
+| [two-voice-samples](labs/6-audio/two-voice-samples/) | A pitched melody clocked by the Z80 on one converter, drums clocked by a timer on the other. | emulator only | [Sampled Audio Mixer](docs/Sampled-Audio-Mixer.md#11-two-sampled-voices-one-per-converter) |
 
 ### Beyond 64 sprites
 
@@ -148,6 +157,33 @@ Faster code, fewer collision tests, smaller tiles.
 | [tile-audit](labs/8-cpu-memory/tile-audit/) | Counts exact, mirrored and colour-permuted duplicates in tile banks. | PC tool | [CPU and Memory Techniques](docs/CPU-and-Memory-Techniques.md#5-compressing-tiles) |
 | [tile-dictionary](labs/8-cpu-memory/tile-dictionary/) | A small row dictionary with fast TLCS-900 decoders. | emulator only (sources only, no demo) | [CPU and Memory Techniques](docs/CPU-and-Memory-Techniques.md#5-compressing-tiles) |
 | [pose-cache](labs/8-cpu-memory/pose-cache/) | Keeps decoded frames in RAM. Published as a warning: least-recently-used was slower than always decoding. | emulator only (sources only, no demo) | [CPU and Memory Techniques](docs/CPU-and-Memory-Techniques.md#6-caching-decoded-poses) |
+
+### 3D engines
+
+Ray casting, sectors and textured polygons, drawn by the main CPU into the tiles of the hidden plane.
+
+| Lab | What it does | Status | Doc |
+|---|---|---|---|
+| [raycaster](labs/9-3d-engines/raycaster/) | A first-person maze with textured walls at a locked 30 fps: 40 rays, one byte per tile row, the two planes as a double buffer, ceiling and floor by per-line DMA. | emulator only | [Realtime Rendering](docs/Realtime-Rendering.md#11-a-ray-cast-maze) |
+| [raycaster-objects](labs/9-3d-engines/raycaster-objects/) | 16 scaled objects drawn into the wall columns, hidden ray by ray by the walls. | emulator only | [Realtime Rendering](docs/Realtime-Rendering.md#12-objects-in-the-maze) |
+| [raycaster-doors](labs/9-3d-engines/raycaster-doors/) | Doors that slide into the wall, the corridor seen through the opening. | emulator only | [Realtime Rendering](docs/Realtime-Rendering.md#13-sliding-doors) |
+| [textured-cube](labs/9-3d-engines/textured-cube/) | A die with textured faces turning on three axes, edges without division, one span per column. | emulator only | [Realtime Rendering](docs/Realtime-Rendering.md#14-textured-polygons) |
+| [SECTEURS](games/secteurs/) (game) | A sector engine in the style of Doom: portals, heights, textured walls and floors, doors, lifts, lights; a complete game in five levels. | emulator only | [Realtime Rendering](docs/Realtime-Rendering.md#15-a-sector-engine-and-a-game-on-it) |
+
+### Visual effects
+
+Effects that a tile machine is not supposed to do.
+
+| Lab | What it does | Status | Doc |
+|---|---|---|---|
+| [destructible-terrain](labs/10-effects/destructible-terrain/) | A landscape carved to the pixel by bombs, scrolling at 60 fps: fixed tile slots, copy on write into a RAM pool, carving by row masks. | emulator only | [Visual Effects](docs/Visual-Effects.md#7-terrain-destroyed-to-the-pixel) |
+| [cloud-shadows](labs/10-effects/cloud-shadows/) | Cloud shadows that follow the relief of a prerendered world, as a dither or as a veil that alternates on every frame. | emulator only | [Visual Effects](docs/Visual-Effects.md#6-cloud-shadows-that-follow-the-relief) |
+| [water-reflection](labs/10-effects/water-reflection/) | A sunset reflected in a rippling lake: the same tiles in dark palettes, scrolled line by line from a table the Z80 computes. | emulator only | [Per Line DMA](docs/Per-Line-DMA.md#11-a-rippling-reflection-computed-by-the-z80) |
+| [tile-video](labs/10-effects/tile-video/) | Full-screen video at 15 images a second from a tile codec: new tiles, map words and palettes per image, the two planes as a double buffer. | emulator only | [Visual Effects](docs/Visual-Effects.md#1-full-screen-video-from-a-tile-codec) |
+| [palette-lighting](labs/10-effects/palette-lighting/) | A lantern lights a wall and a door: tiles hold the slope of the relief, the 16 palettes are 16 light zones. | emulator only | [Visual Effects](docs/Visual-Effects.md#2-dynamic-lighting-by-palette) |
+| [true-transparency](labs/10-effects/true-transparency/) | See-through shapes that tint the scrolling scenery to the pixel, at 60 fps, with no colour blending in the hardware. | emulator only | [Visual Effects](docs/Visual-Effects.md#3-true-transparency-to-the-pixel) |
+| [proportional-font](labs/10-effects/proportional-font/) | A proportional font with French accents, a shadow and kerning, drawn into tiles: twice as much text in the box. | emulator only | [Visual Effects](docs/Visual-Effects.md#4-a-proportional-font-with-kerning) |
+| [cast-shadows](labs/10-effects/cast-shadows/) | A torch whose light is stopped by the walls, with braziers and a fog of war, at 60 fps. | emulator only | [Visual Effects](docs/Visual-Effects.md#5-cast-shadows-and-fog-of-war) |
 
 ### Documented, without a lab of their own
 
@@ -182,8 +218,8 @@ Small games made to try the techniques in real conditions: with input, collision
 | **CARREFOUR**: sprites shifted line by line | **LES 5 ERREURS**: two rich pictures on one screen |
 | [![BRAISE SOUS ZÉRO](games/braise-sous-zero/screenshot.png)](games/braise-sous-zero/) | [![GALERIE](games/galerie/screenshot.png)](games/galerie/) |
 | **BRAISE SOUS ZÉRO**: curtains of frost sharing their motion | **GALERIE**: a 3D mine ride with polygon rocks and gems |
-| [![SILLAGE](games/sillage/screenshot.png)](games/sillage/) | |
-| **SILLAGE**: a 3D rail shooter in a canyon | |
+| [![SILLAGE](games/sillage/screenshot.png)](games/sillage/) | [![SECTEURS](games/secteurs/screenshot.png)](games/secteurs/) |
+| **SILLAGE**: a 3D rail shooter in a canyon | **SECTEURS**: a sector engine, five levels to fight through |
 
 | Game | What it is | Status | Techniques |
 |---|---|---|---|
@@ -205,6 +241,7 @@ Small games made to try the techniques in real conditions: with input, collision
 | [BRAISE SOUS ZÉRO](games/braise-sous-zero/) | A small flame between moving curtains of frost. | emulator only | [shared-motion](labs/7-sprites/shared-motion/), [tile-audit](labs/8-cpu-memory/tile-audit/) |
 | [GALERIE](games/galerie/) | Down a mine shaft in 3D: no pixel drawn for the walls, rocks and gems as real polygon models. | emulator only | [raster-polygons](labs/3-rendering/raster-polygons/), [z80-scroll-tables](labs/5-z80/z80-scroll-tables/), [code-in-ram](labs/8-cpu-memory/code-in-ram/), [z80-music-player](labs/5-z80/z80-music-player/) |
 | [SILLAGE](games/sillage/) | A 3D rail shooter in a desert canyon, on the engine of GALERIE. | emulator only | [raster-polygons](labs/3-rendering/raster-polygons/), [z80-scroll-tables](labs/5-z80/z80-scroll-tables/), [code-in-ram](labs/8-cpu-memory/code-in-ram/), [z80-music-player](labs/5-z80/z80-music-player/) |
+| [SECTEURS](games/secteurs/) | A first-person shooter in five levels on an original sector engine: heights, portals, doors, lifts, textured floors. | emulator only | [Realtime Rendering §15](docs/Realtime-Rendering.md#15-a-sector-engine-and-a-game-on-it), [code-in-ram](labs/8-cpu-memory/code-in-ram/), [z80-music-player](labs/5-z80/z80-music-player/) |
 
 ## Documentation
 
@@ -213,10 +250,11 @@ Small games made to try the techniques in real conditions: with input, collision
 | [Overview](docs/Overview.md) | status, cost and resources of each technique, how to combine them, failures |
 | [Per-Line DMA](docs/Per-Line-DMA.md) | two flows per line, gradients, window masks |
 | [More Colours](docs/More-Colours.md) | second plane, palette bands, alternating images |
-| [Real-Time Rendering](docs/Realtime-Rendering.md) | rotation, mode 7, polygons, vector lines |
-| [Voxel Terrain](docs/Voxel-Terrain.md) | engines, frame rate, readability, texture, a prerendered world to live in, screen changes without a lost frame |
-| [Z80 Coprocessor](docs/Z80-Coprocessor.md) | masks, paths, bullets, roads |
-| [Sampled Audio Mixer](docs/Sampled-Audio-Mixer.md) | stereo mixing by DMA |
+| [Real-Time Rendering](docs/Realtime-Rendering.md) | rotation, mode 7, polygons, vector lines, ray casting, textured polygons, a sector engine |
+| [Voxel Terrain](docs/Voxel-Terrain.md) | engines, frame rate, readability, texture, a prerendered world to live in, screen changes without a lost frame, larger and turning worlds |
+| [Z80 Coprocessor](docs/Z80-Coprocessor.md) | masks, paths, bullets, roads, an infinite world, falling sand, demo effects, a synth |
+| [Sampled Audio Mixer](docs/Sampled-Audio-Mixer.md) | stereo mixing by DMA, sound effects over the music, samples clocked by the Z80 |
+| [Visual Effects](docs/Visual-Effects.md) | video, lighting by palette, transparency, a proportional font, cast shadows, cloud shadows, destructible terrain |
 | [Sprites Beyond 64](docs/Sprites-Beyond-64.md) | recycling, chaining, software sprites |
 | [CPU and Memory](docs/CPU-and-Memory-Techniques.md) | code in RAM, overlays, scheduling, compression |
 
@@ -224,11 +262,11 @@ The basics (registers, tiles, sound, tool chain) are in the [NGPC dev reference]
 
 ## Build
 
-You need Windows, Python 3.11 or later with `numpy`, `pillow` and `scipy` (plus `numba` for voxel-diorama and voxel-seaplane), and the official Toshiba TLCS-900 tool chain, which is **not** included. Set `THOME` to its folder (default `C:\t900`).
+You need Windows, Python 3.11 or later with `numpy`, `pillow` and `scipy` (plus `numba` for the voxel dioramas, voxel-seaplane and cloud-shadows, `scikit-learn` for palette-lighting), and the official Toshiba TLCS-900 tool chain, which is **not** included. Set `THOME` to its folder (default `C:\t900`).
 
 ```
-pip install numpy pillow scipy numba
-python build_all.py                 # everything, about a minute
+pip install numpy pillow scipy numba scikit-learn
+python build_all.py                 # everything, about a minute (tile-video encodes its clips once: ~4 more minutes)
 python build_all.py window-mask     # one lab or one game
 ```
 
