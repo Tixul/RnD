@@ -51,7 +51,7 @@ Micro-DMA rewrites video registers during the H-blank, at almost no CPU cost.
 | [self-clocked-dma](labs/1-per-line/self-clocked-dma/) | Each transfer also reprograms the timer, so that only the useful lines cost something. | **console** (basic operation; looks right, not instrumented) | [Per Line DMA](docs/Per-Line-DMA.md#8-when-a-dense-table-is-not-the-answer) |
 | [sprite-layer-shift](labs/1-per-line/sprite-layer-shift/) | The global sprite offset is rewritten per line: mirrors, waves, and 128 visible sprites without touching OAM. | **console** | [Sprites and OAM](https://github.com/Tixul/NgpCraft_dev_ref/blob/main/docs/03_Graphics/Sprites-and-OAM.md) |
 | [timer-probe](labs/1-per-line/timer-probe/) | Diagnostic: when does a line interrupt really start, from C or assembly, ROM or RAM? | emulator only (made for a console; no result reported yet) | [Per Line DMA](docs/Per-Line-DMA.md#1-the-two-per-line-triggers) |
-| [mid-line-probe](labs/1-per-line/mid-line-probe/) | Diagnostic: does the video chip read the back colour, a palette, the scroll, the priority and the window once per line or pixel by pixel? | emulator only (made for a console photo) | [Per Line DMA](docs/Per-Line-DMA.md#10-probing-when-the-video-chip-reads-a-register) |
+| [mid-line-probe](labs/1-per-line/mid-line-probe/) | Diagnostic: does the video chip read the back colour, a palette, the scroll, the priority and the window once per line or pixel by pixel? Answer: colours pixel by pixel, the rest once per line. | **console** | [Per Line DMA](docs/Per-Line-DMA.md#10-probing-when-the-video-chip-reads-a-register) |
 
 ### More colours
 
